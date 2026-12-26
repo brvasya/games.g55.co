@@ -2,6 +2,114 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Crab Volley Club</title>
+</head><body>
+<style>
+#g55-boot{
+ position:fixed;inset:0;z-index:2147483647;box-sizing:border-box;
+ width:100%;height:100%;max-width:none;max-height:none;margin:0;
+ padding:clamp(10px,5vmin,48px);border:0;overflow:auto;text-align:center;
+ background:radial-gradient(ellipse at 50% 35%,var(--boot-light),var(--boot-dark) 85%);
+ color:#fff;font:600 clamp(16px,3.4vmin,23px)/1.35 system-ui,sans-serif;
+ letter-spacing:normal;text-transform:none;touch-action:manipulation;
+}
+#g55-boot[open]{display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center;justify-items:center;gap:clamp(8px,2.6vmin,24px)}
+#g55-boot::backdrop{background:var(--boot-dark,#111529)}
+#g55-name{
+ margin:0;width:100%;max-width:15em;font:900 clamp(26px,min(9vmin,7vw),76px)/1.03 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
+ color:var(--boot-accent);letter-spacing:-.035em;overflow-wrap:anywhere;text-wrap:balance;
+ text-shadow:0 .065em 0 #04091d66,0 .13em .5em #04091d40
+}
+#g55-status{max-width:min(86vw,36em);text-wrap:balance}
+#g55-pulse{display:flex;align-items:center;gap:.42em;height:1.3em;color:var(--boot-accent)}
+#g55-pulse::before,#g55-pulse::after{content:"";width:2em;height:2px;border-radius:1em;background:currentColor;opacity:.35}
+#g55-pulse i{width:.45em;height:.45em;border-radius:50%;background:currentColor}
+@media(prefers-reduced-motion:no-preference){
+ #g55-pulse i{animation:g55-hop 1.2s ease-in-out infinite}
+ #g55-pulse i:nth-child(2){animation-delay:.13s}
+ #g55-pulse i:nth-child(3){animation-delay:.26s}
+}
+@keyframes g55-hop{0%,52%,100%{opacity:.55;transform:translateY(.13em)}26%{opacity:1;transform:translateY(-.25em)}}
+#g55-boot #g55-retry{
+ all:unset;box-sizing:border-box;display:inline-block;position:relative;border-radius:999px;
+ padding:.6em 1.45em;background:var(--boot-accent);color:#10162e;
+ font:800 17px/1.25 system-ui,sans-serif;cursor:pointer;pointer-events:auto;touch-action:manipulation
+}
+#g55-retry::before,#g55-retry::after{content:none!important}
+#g55-retry:focus-visible{outline:3px solid white;outline-offset:4px}
+html.g55-pending body > :not(#g55-boot){visibility:hidden!important}
+</style>
+<dialog id="g55-boot" aria-labelledby="g55-name" aria-describedby="g55-status" style="--boot-light:#114e68;--boot-dark:#092640;--boot-accent:#ffd38e">
+ <div id="g55-name">Crab Volley Club</div>
+ <div id="g55-status" role="status" aria-live="polite">Setting up the court…</div>
+ <div id="g55-pulse" aria-hidden="true"><i></i><i></i><i></i></div>
+</dialog>
+<script>
+window.G55Boot = (() => {
+  'use strict';
+  const box = document.getElementById('g55-boot');
+  const status = document.getElementById('g55-status');
+  const root = document.documentElement;
+  let state = 'loading', retry;
+  root.classList.add('g55-pending');
+  box.addEventListener('cancel', e => e.preventDefault());
+  if (box.showModal) box.showModal();
+  else box.setAttribute('open', '');
+
+  // A modal keeps focus inside. Capture global shortcuts before any game handlers.
+  const inputs = ['keydown','keyup','keypress','pointerdown','pointerup','pointermove',
+    'mousedown','mouseup','touchstart','touchend','touchmove','click','dblclick','wheel'];
+  function guard(e) {
+    e.stopImmediatePropagation();
+    if (retry && e.target === retry) {
+      if (e.type === 'click') location.reload();
+      return;
+    }
+    if (e.type === 'keydown' && ['Enter',' ','Escape'].includes(e.key)) e.preventDefault();
+  }
+  for (const type of inputs) window.addEventListener(type, guard, true);
+  function offerRetry() {
+    if (retry || state === 'ready') return;
+    retry = document.createElement('button');
+    retry.id = 'g55-retry';
+    retry.type = 'button';
+    retry.textContent = 'Reload';
+    box.appendChild(retry);
+  }
+  // A stalled transfer can still complete. Never auto-reload or hold a fast start.
+  const slow = setTimeout(offerRetry, 15000);
+  function fail(message) {
+    if (state !== 'loading') return;
+    state = 'error';
+    clearTimeout(slow);
+    status.textContent = message || 'The game could not start. Please reload and try again.';
+    document.getElementById('g55-pulse').remove();
+    offerRetry();
+  }
+  function onError(e) {
+    if (e.filename === location.href) fail();
+  }
+  window.addEventListener('error', onError);
+  function ready() {
+    if (state !== 'loading') return;
+    state = 'ready';
+    clearTimeout(slow);
+    window.removeEventListener('error', onError);
+    for (const type of inputs) window.removeEventListener(type, guard, true);
+    root.classList.remove('g55-pending');
+    if (box.close) box.close();
+    box.remove();
+  }
+  function firstFrame(draw) {
+    return requestAnimationFrame(function show(time) {
+      if (state !== 'loading') return;
+      if (document.hidden || window.G55Portal?.adActive) return requestAnimationFrame(show);
+      try { draw(time); ready(); }
+      catch (error) { fail(); console.error(error); }
+    });
+  }
+  return Object.freeze({ready, firstFrame, fail, get active() { return state !== 'ready'; }});
+})();
+</script>
 <style>
 /*! Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
@@ -162,7 +270,7 @@ h2{line-height:1;font-size:2.1em;margin:-.18em 0 0;letter-spacing:-.045em;-webki
 }
 
 </style>
-</head><body>
+
 <canvas id="beach" aria-hidden="true"></canvas>
 <canvas id="screen" aria-label="Beach volleyball court. Move left and right to catch the ball with a claw."></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -4132,7 +4240,7 @@ Match a red tab to the gold ring. A <b>green</b> tab means a smash!
 
 Left claw hits left. Right hits right. A shell hit sends a lob. Aim away from your rival.`,"Got it")}function Rg(){se("courtGrid").replaceChildren(),Yi.forEach(({name:i,venue:t},e)=>{let n=document.createElement("button"),s=e>0&&Rn[e-1]===null;n.innerHTML=e+1+". "+t+"<span>"+(s?"Locked":Rn[e]===null?i:"5 \u2013 "+Rn[e])+"</span>",n.disabled=s,n.onclick=()=>{zt==="courts"&&ui(e,!0)},se("courtGrid").append(n)}),Br("courts","Beach tour","Select court","","")}function ll(){zt!=="play"||ie.blocked||(Ss=!0,ie.setPaused(!0),Br("pause","Court "+(dt.level+1)+"  \xB7  "+dt.rival.venue,"Paused",`Match a claw to the ring.
 Hit toward the open side.`,"",!0))}function cl(){zt!=="pause"||ie.adActive||document.hidden||(zt="play",Ss=!1,ie.setPaused(!1),Or(),Fr())}function ui(i,t){ie.adActive||document.hidden||ie.blocked&&!Ss||(Fr(),Ss=!1,ie.setPaused(!1),fl(ie.audible),zt="play",dt=new Ir(i,Ig),Ne.position(!1,i),hh(),uh(),Or(),Ne.draw(0,dt),Ki=null,t&&ie.requestAd(),Ur("click"))}function Ig(i){if(i==="end"){let t=dt.a===5,e=dt.level===4;t&&(Rn[dt.level]=Math.min(Rn[dt.level]??5,dt.b),lh(),Ur("win"));let n=t?e?"Club champion!":"Court cleared!":"Try again!",s=t?e?"You won all five courts.":"Next up, "+Yi[dt.level+1].venue:"Watch which side your rival guards.";Br(t?"won":"lost",dt.rival.venue+"  \xB7  "+dt.rival.name,n,"<strong>"+dt.a+" \u2013 "+dt.b+"</strong>"+s+`
-Smashes  `+dt.smashes+"   \xB7   Best rally  "+dt.maxRally,t?e?"Play again":"Next court":"Retry",t);return}Ne.event(i,dt),Ur(i),(i==="score"||i==="miss")&&hh()}function oh(){zt==="help"?Nr():zt==="lost"?ui(dt.level,!1):zt==="won"&&ui((dt.level+1)%5,!0)}function Pg(){for(let[e,n]of Object.entries({play:()=>{zt==="menu"&&ui(ul(),!0)},courts:Rg,help:Cg,sound:rh,pause:ll,resume:cl,restart:()=>ui(dt.level,!1),back:Nr,action:oh}))se(e).onclick=s=>{s.currentTarget.blur(),!(ie.adActive||document.hidden)&&n()};let i=se("screen");function t(e){dt.goal=Ve((e-innerWidth*.5)/Ne.unit,-4.24,4.24)}i.addEventListener("pointerdown",e=>{!e.isPrimary||zt!=="play"||ie.blocked||e.button!==0||(e.preventDefault(),Fr(),i.setPointerCapture(e.pointerId),Ms=e.pointerId,t(e.clientX))}),i.addEventListener("pointermove",e=>{zt==="play"&&!ie.blocked&&Ms===e.pointerId&&t(e.clientX)});for(let e of["pointerup","pointercancel","lostpointercapture"])i.addEventListener(e,n=>{Ms===n.pointerId&&(Ms=null)});document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||document.hidden||ie.adActive)return;let n=e.code;if(n==="KeyM"&&!e.repeat){rh();return}if((n==="Escape"||n==="KeyP")&&!e.repeat){zt==="pause"?cl():zt==="play"?ll():n==="Escape"&&zt!=="menu"&&Nr();return}if((n==="Enter"||n==="Space")&&!e.repeat&&!e.target.closest("button,a")){e.preventDefault(),zt==="menu"?ui(ul(),!0):zt==="pause"?cl():oh();return}if(!(zt!=="play"||ie.blocked)){if(n==="KeyR"&&!e.repeat){ui(dt.level,!1);return}if(["ArrowLeft","ArrowRight","KeyA","KeyD"].includes(n)&&(e.preventDefault(),!e.repeat)){Xn.add(n);let s=n==="ArrowLeft"||n==="KeyA"?-1:1;dt.goal=Ve(dt.player+s*.32,-4.24,4.24)}}}),document.addEventListener("keyup",e=>{if(!Xn.delete(e.code)||Xn.size||zt!=="play"||ie.blocked||dt.phase!=="receive")return;let n=dt.dest.x-(dt.goal??dt.player);Math.abs(Math.abs(n)-.9)<.4&&(dt.goal=Ve(dt.dest.x-Math.sign(n)*.9,-4.24,4.24))}),addEventListener("resize",()=>{Ne&&(Ne.resize(),dl(),ie.adActive||Ne.draw(0,dt))}),i.addEventListener("webglcontextlost",e=>{e.preventDefault(),zt==="play"&&ll(),se("notice").textContent="Graphics paused. Waiting for the court to reconnect\u2026",pe("notice",!0)}),i.addEventListener("webglcontextrestored",()=>{pe("notice",!1),Ne.resize(),Ne.draw(0,dt),Ki=null})}function fh(i){if(requestAnimationFrame(fh),ie.blocked)return;let t=Ki===null?0:Ve((i-Ki)/1e3,0,.075);if(Ki=i,zt==="play"){let e=Number(Xn.has("ArrowRight")||Xn.has("KeyD"))-Number(Xn.has("ArrowLeft")||Xn.has("KeyA"));for(let n=t;n>0&&zt==="play";n-=1/90)dt.update(Math.min(n,1/90),e);uh()}["menu","play","won","lost"].includes(zt)&&Ne.draw(t,dt)}async function Lg(){try{await document.fonts.load("700 24px Club"),Ne=new Dr(!1)}catch(i){pe("notice",!0),pe("left",!1),pe("right",!1),console.warn("Court unavailable",i);return}Pg(),ch(),Nr(),requestAnimationFrame(fh)}Lg();})();
+Smashes  `+dt.smashes+"   \xB7   Best rally  "+dt.maxRally,t?e?"Play again":"Next court":"Retry",t);return}Ne.event(i,dt),Ur(i),(i==="score"||i==="miss")&&hh()}function oh(){zt==="help"?Nr():zt==="lost"?ui(dt.level,!1):zt==="won"&&ui((dt.level+1)%5,!0)}function Pg(){for(let[e,n]of Object.entries({play:()=>{zt==="menu"&&ui(ul(),!0)},courts:Rg,help:Cg,sound:rh,pause:ll,resume:cl,restart:()=>ui(dt.level,!1),back:Nr,action:oh}))se(e).onclick=s=>{s.currentTarget.blur(),!(ie.adActive||document.hidden)&&n()};let i=se("screen");function t(e){dt.goal=Ve((e-innerWidth*.5)/Ne.unit,-4.24,4.24)}i.addEventListener("pointerdown",e=>{!e.isPrimary||zt!=="play"||ie.blocked||e.button!==0||(e.preventDefault(),Fr(),i.setPointerCapture(e.pointerId),Ms=e.pointerId,t(e.clientX))}),i.addEventListener("pointermove",e=>{zt==="play"&&!ie.blocked&&Ms===e.pointerId&&t(e.clientX)});for(let e of["pointerup","pointercancel","lostpointercapture"])i.addEventListener(e,n=>{Ms===n.pointerId&&(Ms=null)});document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||document.hidden||ie.adActive)return;let n=e.code;if(n==="KeyM"&&!e.repeat){rh();return}if((n==="Escape"||n==="KeyP")&&!e.repeat){zt==="pause"?cl():zt==="play"?ll():n==="Escape"&&zt!=="menu"&&Nr();return}if((n==="Enter"||n==="Space")&&!e.repeat&&!e.target.closest("button,a")){e.preventDefault(),zt==="menu"?ui(ul(),!0):zt==="pause"?cl():oh();return}if(!(zt!=="play"||ie.blocked)){if(n==="KeyR"&&!e.repeat){ui(dt.level,!1);return}if(["ArrowLeft","ArrowRight","KeyA","KeyD"].includes(n)&&(e.preventDefault(),!e.repeat)){Xn.add(n);let s=n==="ArrowLeft"||n==="KeyA"?-1:1;dt.goal=Ve(dt.player+s*.32,-4.24,4.24)}}}),document.addEventListener("keyup",e=>{if(!Xn.delete(e.code)||Xn.size||zt!=="play"||ie.blocked||dt.phase!=="receive")return;let n=dt.dest.x-(dt.goal??dt.player);Math.abs(Math.abs(n)-.9)<.4&&(dt.goal=Ve(dt.dest.x-Math.sign(n)*.9,-4.24,4.24))}),addEventListener("resize",()=>{Ne&&(Ne.resize(),dl(),ie.adActive||Ne.draw(0,dt))}),i.addEventListener("webglcontextlost",e=>{e.preventDefault(),zt==="play"&&ll(),se("notice").textContent="Graphics paused. Waiting for the court to reconnect\u2026",pe("notice",!0)}),i.addEventListener("webglcontextrestored",()=>{pe("notice",!1),Ne.resize(),Ne.draw(0,dt),Ki=null})}function fh(i){if(requestAnimationFrame(fh),ie.blocked)return;let t=Ki===null?0:Ve((i-Ki)/1e3,0,.075);if(Ki=i,zt==="play"){let e=Number(Xn.has("ArrowRight")||Xn.has("KeyD"))-Number(Xn.has("ArrowLeft")||Xn.has("KeyA"));for(let n=t;n>0&&zt==="play";n-=1/90)dt.update(Math.min(n,1/90),e);uh()}["menu","play","won","lost"].includes(zt)&&Ne.draw(t,dt)}async function Lg(){try{await document.fonts.load("700 24px Club"),Ne=new Dr(!1)}catch(i){pe("notice",!0),pe("left",!1),pe("right",!1),console.warn("Court unavailable",i);G55Boot.fail("WebGL 2 is unavailable. Enable hardware acceleration or try another browser.");return}Pg(),ch(),Nr(),G55Boot.firstFrame(fh)}Lg();})();
 
 </script>
 </body></html>
