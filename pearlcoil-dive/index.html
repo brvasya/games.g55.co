@@ -123,11 +123,11 @@ body{margin:0;background:#0a2052;overflow:hidden;touch-action:none;overscroll-be
 #screen{cursor:crosshair;touch-action:none}
 #sparks,#home,#hud{pointer-events:none}
 #app button,#app a{pointer-events:auto;cursor:pointer;touch-action:manipulation;outline:none}
-#app button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.25em;border:none;padding:0 .93em;height:var(--size);flex-shrink:0;min-height:40px;min-width:40px;border-radius:1.8em;background:linear-gradient(#91fff8,#39dbde 70%,#1fb8d6);color:#0c335b;text-shadow:0 .05em #adffff;box-shadow:inset 0 .115em #e0fffc,inset 0 -.09em #09a9cb,0 .17em #125793,0 .17em 0 .1em #0b204b,0 .36em .32em #03143867}
+#app button,#app a{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.25em;border:none;padding:0 .93em;height:var(--size);flex-shrink:0;min-height:40px;min-width:40px;border-radius:1.8em;background:linear-gradient(#91fff8,#39dbde 70%,#1fb8d6);color:#0c335b;text-shadow:0 .05em #adffff;box-shadow:inset 0 .115em #e0fffc,inset 0 -.09em #09a9cb,0 .17em #125793,0 .17em 0 .1em #0b204b,0 .36em .32em #03143867}
 #app button.hot{background:linear-gradient(#fff980 2%,#ffc42a 74%,#ffa01b);color:#6a261a;text-shadow:0 .05em #fffa9d;box-shadow:inset 0 .11em #ffffd0,inset 0 -.1em #ff8d1b,0 .16em #d5561e,0 .16em 0 .091em #10194c,0 .37em .34em #05103e6e}
 #app button:disabled{color:#8fa8ca;background:#2f5884;text-shadow:none;box-shadow:inset 0 .11em #436489,0 .11em #0b2956;cursor:default}
 #app button:enabled:hover,#app a:hover{filter:brightness(1.065)}
-#app button:enabled:active{translate:0 2px;filter:brightness(.92)}
+#app button:enabled:active,#app a:active{translate:0 2px;filter:brightness(.92)}
 #app button:focus-visible,#app a:focus-visible{outline:3px solid #fffebc;outline-offset:4px}
 #app svg{width:1.13em;height:1.13em;pointer-events:none;flex-shrink:0}
 #app .round{position:absolute;top:var(--edge);width:var(--size);padding:0;color:white;background:linear-gradient(#0d4478ea,#08244cee);border:2px solid #aafaf7ad;box-shadow:0 3px #08183cb3,inset 0 -4px #0b285466;text-shadow:0 2px #0f2540;font-size:clamp(20px,3.23 * var(--u),46px)}
@@ -142,7 +142,7 @@ h1 span+span{font-size:1.14em;color:#ffe85b;text-shadow:0 .057em #ff8527}
 #app #stages svg{width:.93em;height:.93em}
 #app #hero #play{width:auto;min-width:4.24em;height:1.76em}
 #app #play:before{content:"";background:#923911;clip-path:polygon(5% 0,97% 50%,5% 100%);width:.61em;height:.63em}
-#app #more-games{display:inline-flex;justify-content:center;align-items:center;min-height:40px;margin-top:max(9px,3.2vh);background:#081e47d9;border-radius:2em;padding:.35em 1.21em;box-shadow:0 2px #beffff65;color:#fff;font:800 clamp(14px,2 * var(--u),27px)/1 Nun,sans-serif;text-decoration:underline;text-underline-offset:.15em;text-decoration-color:#7ae4e79e}
+#app #more-games{height:auto;margin-top:max(10px,3.2vh);padding:.42em 1.1em;font-size:clamp(15px,2.15 * var(--u),28px);text-decoration:none}
 #app b{font-weight:400}
 .rack{position:absolute;top:48.5%;transform:translateY(-50%);display:flex;flex-flow:column;align-items:center;gap:.32em;min-width:3.55em;font-size:clamp(19px,3.77 * var(--u),54px);padding:.44em .48em;border-radius:.85em;background:linear-gradient(#0a3464ec,#0c1b49ec);box-shadow:inset 0 2px #91feff94,0 .13em #030f347d;text-shadow:0 2px #041540}
 #port{left:4%}#starboard{right:4%}

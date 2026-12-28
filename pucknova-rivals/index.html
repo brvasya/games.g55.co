@@ -122,7 +122,7 @@ body{margin:0;overflow:hidden;user-select:none;touch-action:none;background:#070
 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #screen{pointer-events:auto;cursor:crosshair}
 button,#more-games{font:inherit;color:inherit;line-height:1.04;touch-action:none;text-decoration:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:filter .09s,transform .09s}
-button{border:1.5px solid #7385d1;border-radius:.63em;box-shadow:inset 0 2px #fbffff22,0 3px #080d2f;background:linear-gradient(#263971,#101948);min-height:40px;min-width:40px;padding:.3em .75em}
+button,#more-games{border:1.5px solid #7385d1;border-radius:.63em;box-shadow:inset 0 2px #fbffff22,0 3px #080d2f;background:linear-gradient(#263971,#101948);min-height:40px;min-width:40px;padding:.3em .75em}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 @media (hover:hover){button:hover,a:hover{filter:brightness(1.18)}}
 button:active,a:active{transform:translateY(2px);filter:brightness(.92)}
@@ -146,7 +146,8 @@ button.major:before{content:'';width:0;height:0;border:.35em solid transparent;b
 #league{color:var(--ice);font-size:1em;letter-spacing:.04em}
 #lesson{top:64%;width:52%;font-size:clamp(12px,1.8vw,29px);text-shadow:0 2px 2px #080628}
 #play{top:78%;min-width:min(29vw,57vh);min-height:max(41px,12vh)}
-#more-games{top:93%;height:max(40px,9vh);padding:0 1.35em;font-size:clamp(13px,1.74vw,30px);text-shadow:0 2px #0a1036;color:#c1d6ff}
+#more-games{top:92.5%;height:clamp(40px,8vh,68px);padding:0 1.12em;font-size:clamp(14px,1.88vw,30px);text-shadow:0 2px #0a1036;white-space:nowrap}
+#more-games:active{translate:0 2px}
 #more-games:after{content:'';height:.4em;width:.4em;border-top:.14em solid var(--ice);border-right:.14em solid var(--ice);transform:rotate(45deg);margin-left:.36em}
 #buttons{position:absolute;right:max(6px,1vw);top:max(4px,1vh);display:flex;gap:max(4px,.7vw);z-index:4}
 #buttons button{width:clamp(40px,5.1vw,68px);height:clamp(40px,5.1vw,68px);padding:0;border-radius:50%;background:#0d1a50de}
@@ -186,7 +187,7 @@ button.major:before{content:'';width:0;height:0;border:.35em solid transparent;b
  #home{--mid:50%}#logo{top:53%;font-size:min(16.8vw,10.7vh)}
  #choose{top:69%;width:min(82vw,52vh);font-size:clamp(13px,min(3.4vw,2vh),24px)}
  #name{font-size:clamp(22px,3.7vh,46px)}#lesson{top:77%;width:98%;font-size:clamp(13px,2vh,25px)}
- #play{top:86%;min-width:min(67vw,42vh);min-height:max(46px,8vh);font-size:clamp(22px,3.8vh,47px)}#more-games{top:96%;font-size:clamp(14px,2.2vh,26px)}
+ #play{top:86%;min-width:min(67vw,42vh);min-height:max(46px,8vh);font-size:clamp(22px,3.8vh,47px)}#more-games{top:94.8%;height:clamp(40px,6.3vh,62px);font-size:clamp(15px,2.35vh,26px)}
  #hud{height:clamp(84px,11.2vh,107px);align-items:flex-end;padding-bottom:3px}
  #meta{top:9px;left:3vw;display:flex;gap:1em}
  #hud #scoreboard{height:46%;font-size:clamp(13px,3.3vw,24px)}
@@ -201,7 +202,7 @@ button.major:before{content:'';width:0;height:0;border:.35em solid transparent;b
  #hud{justify-content:flex-start;padding-left:2vw}#meta{display:none}
  #hud #scoreboard{font-size:13px}#controls{padding:0 1.2vw;gap:.65em}
  #routes{gap:.32em}#routes button{padding:0 .52em}
- #turn{font-size:1.22em}#play{top:78.6%;font-size:20px}#more-games{top:94.5%}
+ #turn{font-size:1.22em}#play{top:77%;font-size:20px}#more-games{top:calc(100% - 27px)}
  #lesson{top:63.7%}#choose{top:52%}#logo{top:23.6%}
 }
 @media(max-width:450px) and (max-height:660px){
@@ -227,6 +228,20 @@ button.major:before{content:'';width:0;height:0;border:.35em solid transparent;b
 }
 #controls{pointer-events:none}#routes button{pointer-events:auto}
 
+@media(max-height:344px), (max-aspect-ratio:1089/1000) and (max-height:550px){
+ #home #play,#home #more-games{--split:min(var(--mid),100% - 122px);top:84%;min-width:0;padding:0 .62em}
+ #home #play{left:calc(var(--split) - 5px);transform:translate(-100%,-50%)}
+ #home #more-games{left:calc(var(--split) + 5px);transform:translateY(-50%);font-size:13px}
+}
+@media(max-aspect-ratio:1089/1000) and (max-height:550px){
+ #home #play,#home #more-games{top:89%}
+}
+@media(max-height:344px) and (min-aspect-ratio:109/100){
+ #choose{left:min(72%,100% - 102px);width:max(188px,46vw)}
+ #lesson{left:min(72%,100% - 102px);top:66%;width:max(196px,52%)}
+ #name{font-size:15px}
+ #league{font-size:11px}
+}
 </style>
 <canvas id="sky"></canvas><canvas id="fx"></canvas><canvas id="screen" aria-label="Hockey rink"></canvas>
 <main id="home">

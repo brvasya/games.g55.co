@@ -135,14 +135,15 @@ h1{margin:0}
 #launch{font-size:var(--u);position:absolute;left:26.9%;top:56%;display:flex;align-items:center;gap:24em;flex-direction:column;transform:translateX(-50%)}
 #playRow{display:flex;align-items:center;gap:13em}
 .round,.action,.more{position:relative;border-radius:9em}
-.round{padding:0;width:1.93em;height:1.93em;font:400 1em Titan;color:#175887;border:.107em solid white;background:linear-gradient(#fff,#d6f9ff);box-shadow:inset 0 -.114em 0 #8ed9ed,0 .135em 0 #10588d,0 .23em .23em #04599066;text-shadow:0 2px #a6deef}
+.round{padding:0;width:1.93em;height:1.93em}
+.round,.more{font:400 1em Titan;color:#175887;border:.107em solid white;background:linear-gradient(#fff,#d6f9ff);box-shadow:inset 0 -.114em 0 #8ed9ed,0 .135em 0 #10588d,0 .23em .23em #04599066;text-shadow:0 2px #a6deef}
 .round svg{height:1.07em;width:1.07em;filter:drop-shadow(0 1px 0 #fff)}
 .action{padding:0 .87em .05em;height:1.9em;border:.09em solid #fff;gap:.23em;letter-spacing:.006em;font-family:Titan;font-weight:400;background:linear-gradient(#ff8466 0,#ff5737 52%,#ff3c49 53%,#fc3550 100%);box-shadow:inset 0 -.12em 0 #d91947,inset 0 .085em 0 #ffac77,0 .13em 0 #104177,0 .2em .23em #00568073;color:white;text-shadow:0 .066em #d42440,0 0 .08em #bb263311}
 .action:after{content:"";position:absolute;top:10%;left:9%;width:9%;height:9%;border-radius:50%;background:#ffe0bb;transform:rotate(-18deg)}
 .action svg{width:.808em;height:.808em;filter:drop-shadow(0 .07em #d53346)}
 #play{font-size:45em;width:5.37em}
 #map{font-size:36em}
-.more{font-size:max(14px,21em);font-weight:600;min-height:2.14em;padding:.32em 1.04em;color:#fff;border:2px solid #ddffffcc;background:#006aa1db;box-shadow:0 .16em #0059877d;text-shadow:0 .08em #004976}
+.more{font-size:max(14px,20em);min-height:max(32px,2.14em);padding:.32em 1em}
 nav{position:fixed;top:max(env(safe-area-inset-top),calc(var(--meter)*13));right:max(env(safe-area-inset-right),calc(var(--meter)*14));font-size:clamp(21px,calc(26 * var(--meter)),45px);display:flex;gap:.42em;align-items:center;z-index:2}
 body:not(.playing) nav{font-size:clamp(21px,calc(28 * var(--u)),49px)}
 #help{font-size:1em}

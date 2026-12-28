@@ -129,7 +129,7 @@ svg{width:1em;height:1em;fill:currentColor;flex-shrink:0;overflow:visible}
 #board{cursor:grab;outline:0}
 #board:active{cursor:grabbing}
 button,a{cursor:pointer;font:inherit;line-height:1;text-decoration:none;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:.2em;padding:0;outline:none;touch-action:manipulation}
-button{--top:#fffef4;--face:#ffedbe;--lip:#e49a54;--rim:#773721;--hi:#fffef2;--line:max(2px,.083em);--edge:.122em;
+button,.more{--top:#fffef4;--face:#ffedbe;--lip:#e49a54;--rim:#773721;--hi:#fffef2;--line:max(2px,.083em);--edge:.122em;
  color:#793a27;border:var(--line) solid var(--rim);border-radius:99em;font-family:Lilita,sans-serif;
  background:linear-gradient(var(--top),var(--face) 88%);box-shadow:inset 0 .075em .01em var(--hi),inset 0 -.05em .07em #92461d22,
  0 var(--edge) 0 calc(-1 * var(--line) + .012em) var(--lip),0 var(--edge) 0 var(--rim),0 .22em .01em #74351d3d;
@@ -144,7 +144,7 @@ button svg{width:.86em;height:.86em}
 .big:before,.honey:before{content:'';position:absolute;top:11%;left:9%;width:19%;height:8%;border-radius:100%;background:#ffffdf97;transform:rotate(-7deg);pointer-events:none}
 .round:before{left:16%;top:15%;width:24%;height:9%;transform:rotate(-27deg)}
 .big svg{width:.77em;height:.77em;filter:drop-shadow(0 .069em 0 #067061)}
-#more-games{color:#fff9df;background:#763829ca;border:.1em solid #ffecb8;border-radius:2em;box-shadow:0 .1em 0 #7e3d2899;font-weight:700;text-shadow:0 .06em #613028}
+#more-games{min-height:32px;margin-top:clamp(0px,44px - 9.5vmin,14px)}
 #overlay{position:absolute;inset:0;display:grid;place-items:center;background:#36142183;backdrop-filter:blur(4px);z-index:10}
 #panel{font-size:min(4.3vw,3.18vh,26px);position:relative;text-align:center;padding:1.18em 1.3em 1.32em;min-width:17em;
  width:20em;max-width:94vw;background:linear-gradient(#fff8df,#ffeabf);border:.175em solid #73332b;border-radius:1.4em;
@@ -188,6 +188,9 @@ button svg{width:.86em;height:.86em}
  #panel.result .stars{margin:.08em 0 .27em}
 }
 
+@media(max-height:330px) and (orientation:landscape){
+ #more-games{max-width:94px;min-height:27px;max-height:27px;font-size:13px!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">

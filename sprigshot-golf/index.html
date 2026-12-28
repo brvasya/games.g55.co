@@ -353,7 +353,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:no
 #play svg{width:.72em;height:.72em}
 #app #courses{min-height:0;font-size:clamp(14px,min(2.41vw,4.3vh),42px);width:86%;height:2.1em;gap:.48em}
 #courses span{display:flex;align-items:center;gap:.1em;color:#ffe261}
-#app #more-games{font:1.1em Round,sans-serif;color:#fff;background:#113f5de8;gap:.36em;border:2px solid #defaffc9;box-shadow:none;min-height:2.1em;padding:.26em 1em;text-shadow:none}
+#app #more-games{font-size:max(14px,1.16em);gap:.36em;min-height:max(32px,2.15em);padding:.26em 1em}
 #more-games:after{content:'';display:inline-block;width:.4em;height:.4em;border-top:.145em solid;border-right:.145em solid;transform:rotate(45deg)}
 #topline{position:absolute;left:max(var(--pad),env(safe-area-inset-left));top:max(var(--pad),env(safe-area-inset-top));right:calc(var(--icon)*2 + var(--pad)*3 + env(safe-area-inset-right));height:var(--icon);display:flex;align-items:center;gap:.62em;pointer-events:none}
 #score,#hole,#meter,#tip{background:#0e3859e8;border:2px solid #d7ffffc9;box-shadow:0 .19em #06355352;border-radius:2em;display:flex;align-items:center;gap:.54em;min-height:100%;padding:.24em .83em}
@@ -406,7 +406,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:no
 #home{left:50%;top:59.2%;width:min(73vw,41vh);gap:1.62vh}
 #app #play{font-size:min(9.9vw,5.14vh)}
 #app #courses{font-size:min(6.6vw,3.55vh)}
-#app #more-games{font-size:min(1.08em,2.6vh)}
+#app #more-games{font-size:max(14px,min(1.12em,2.8vh))}
 #score{position:absolute;top:calc(100% + .55em);left:0;font-size:.91em;min-height:2.25em}
 #tip{bottom:calc(21% + 1em);min-width:12em;max-width:90%;padding:.56em 1em;border-radius:1.23em}
 #toolbar{display:grid;grid-template-areas:'meter meter' 'grow swing';gap:.7em .8em;bottom:max(5.8%,env(safe-area-inset-bottom))}
@@ -416,7 +416,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:no
 }
 @media(max-height:485px) and (min-aspect-ratio:1/1){
 #app{--pad:6px;--icon:clamp(32px,10vmin,42px);font-size:clamp(10px,min(1.96vw,3.26vh),16px)}
-#app #home{gap:2.6vh;top:55.3%}
+#app #home{gap:2.6vh;top:min(55.3%,100% - 119px);min-width:154px}
 #toolbar{bottom:2.65vh}
 #toolbar button{height:max(2.15em,33px)}
 #tip{bottom:calc(4vh + max(3.36em,35px));padding:.31em .95em}

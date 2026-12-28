@@ -124,11 +124,11 @@ html,body{background:#12162f;margin:0;overflow:hidden;overscroll-behavior:none;w
 #app [hidden],#app[hidden]{display:none!important}
 #app canvas{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
 #app button,#app a {cursor:pointer;color:#fff8e3;font:1.36em/1 Display,system-ui,sans-serif;display:inline-flex;place-content:center;align-items:center;gap:.38em;white-space:nowrap;text-decoration:none;outline-offset:.13em}
-#app button {padding:0 .65em;min-height:2.16em;background:linear-gradient(#447598,#285073);border:.106em solid #132138;border-radius:.69em;box-shadow:inset 0 .115em #ffffff42,inset 0 -.13em #10113440,0 .155em #10132c,0 .2em .22em #0c081d42;text-shadow:0 .08em #0d254ccc}
+#app button,#app a{padding:0 .65em;min-height:2.16em;background:linear-gradient(#447598,#285073);border:.106em solid #132138;border-radius:.69em;box-shadow:inset 0 .115em #ffffff42,inset 0 -.13em #10113440,0 .155em #10132c,0 .2em .22em #0c081d42;text-shadow:0 .08em #0d254ccc}
 #app svg{width:1em;height:1em;display:inline-block;vertical-align:middle;flex:none}
 #app button:focus-visible,#app a:focus-visible{outline:3px solid #fffabc}
 @media(hover:hover){#app button:enabled:hover,#app a:hover{filter:brightness(1.18)}}
-#app button:enabled:active{transform:translateY(.09em)}
+#app button:enabled:active,#app a:active{transform:translateY(.09em)}
 #app button:disabled{cursor:default;filter:grayscale(.68);opacity:.52}
 #app button.green{background:linear-gradient(#92ffe1,#22e0bb 52%,#18b5a2);color:#112f42;border-color:#102639;box-shadow:inset 0 .09em #d0fff2,inset 0 -.11em #079387,0 .13em #12152d,0 .18em .25em #100d2033;text-shadow:0 .047em #ffffff40}
 #app button.purple{background:linear-gradient(#b57bee,#7642c6)}
@@ -141,7 +141,7 @@ html,body{background:#12162f;margin:0;overflow:hidden;overscroll-behavior:none;w
 #app #play svg{width:.8em}
 #choices .row{margin:1.05em 0 .88em}
 #choices .row button{height:2.36em;flex:1;padding:0 .2em}
-#app a#more-games{font:1.02em UI,system-ui,sans-serif;color:white;background:#0c123d83;border:.09em solid #8fcef457;border-radius:1.52em;padding:.48em 1.22em}
+#app a#more-games{padding:.4em 1em}
 #app a#more-games svg{width:.88em}
 #tools{z-index:3}
 #app #tools button,#app .square{font-size:1.37em;border-radius:50%;height:2.11em;width:2.11em;min-height:0;padding:0;flex:none}
@@ -213,7 +213,7 @@ html,body{background:#12162f;margin:0;overflow:hidden;overscroll-behavior:none;w
 #tiles button b{position:absolute;right:-.18em;top:-.26em;filter:drop-shadow(0 .08em #062242)}
 #tiles button b svg{font-size:1.08em}
 #app #hint.used{background:linear-gradient(#b57bee,#7642c6)}
-#app a#more-games{min-height:min(40px,5em);font-size:clamp(11px,1.02em,22px)}
+#app a#more-games{min-height:40px;font-size:clamp(14px,1.1em,24px)}
 @media(max-height:460px) and (min-aspect-ratio:114/100){
  #app:not(.upright) #hud{width:20.6em;padding:.9em .8em 1em}
  #chapter{display:none}

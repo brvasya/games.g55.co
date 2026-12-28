@@ -134,7 +134,7 @@ h1,#logo{width:100%;margin:0;display:block}
 #best{color:#9beaff;letter-spacing:.11em;text-transform:uppercase;font-size:clamp(12px,1.76vmin,17px);margin:.65em 0 .3em;text-shadow:0 1px 5px #000}
 #play{height:clamp(47px,9.2vmin,90px);font-size:clamp(28px,5.6vmin,54px);margin-bottom:4px}
 .row{display:flex;gap:var(--gap)}.row>*{flex:1;min-width:0;padding:0 .2em}
-.more{background:#071937db;box-shadow:none;color:#93ebff;justify-self:center;padding:0 1.2em;border-color:#2c598f;height:clamp(40px,6vmin,52px)}
+.more{justify-self:center;padding:0 1.2em;height:clamp(40px,6vmin,52px)}
 #hud{pointer-events:none;text-shadow:0 2px 5px #010421,0 0 6px #000}
 #hud button{pointer-events:auto}
 #hud section{position:absolute;left:var(--edge);width:16.6vw;line-height:1.15}
@@ -253,6 +253,12 @@ h2{font:clamp(30px,6.4vmin,58px)/1 Pilot;margin:.13em 0;text-transform:uppercase
 @media(max-aspect-ratio:1399/1000) and (max-height:535px){#info #tag{display:none}}
 @media(min-aspect-ratio:14/10) and (max-height:350px){#info #streak{position:absolute;top:103%;right:0;white-space:nowrap}}
 
+@media(max-width:440px) and (min-aspect-ratio:1101/1000){
+ #home{left:calc(100% - 105px);width:194px}
+ #commands{width:100%}
+ #home h1{width:min(80%,52vh)}
+ #best{font-size:11px}
+}
 </style>
 <canvas id="sky"></canvas>
 <canvas id="field" aria-label="Orbital defense arena"></canvas>

@@ -128,9 +128,9 @@ canvas{display:block}
 #logo span+span:before{background-image:linear-gradient(#fff9a9 3%,#ffd72f 52%,#ff9f08 55%,#ff7e0b 92%)}
 #options{position:absolute;left:var(--cx);top:46%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1.7vh;width:min(44vw,83vh)}
 button,#more-games{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:900;color:inherit;cursor:pointer;border:0;margin:0;min-height:40px;line-height:1;touch-action:manipulation;text-decoration:none;outline-offset:3px}
-button{padding:0 .86em;border-radius:.75em;background:linear-gradient(#56334f,#38243f);box-shadow:inset 0 .105em #ffffff27,0 .18em #180f22,0 0 0 .14em #211126;color:#fff3de}
+button,#more-games{padding:0 .86em;border-radius:.75em;background:linear-gradient(#56334f,#38243f);box-shadow:inset 0 .105em #ffffff27,0 .18em #180f22,0 0 0 .14em #211126;color:#fff3de}
 button:hover,#more-games:hover{filter:brightness(1.2)}
-button:active{transform:translateY(2px)}
+button:active,#more-games:active{transform:translateY(2px)}
 button:focus-visible,#more-games:focus-visible{outline:3px solid white}
 button svg{width:54%;height:54%}
 .select{display:flex;align-items:center;width:max(192px,52 * var(--u));justify-content:space-between;background:#190e23d9;border-radius:99px;padding:3px;box-shadow:0 0 0 1px #ffa54951}
@@ -142,7 +142,7 @@ button svg{width:54%;height:54%}
 button.primary{background:linear-gradient(#b6ffec 2%,#4bf8d5 12%,#00dbb9 72%,#00c0aa);color:#142334;box-shadow:inset 0 0 0 .075em #aeffe694,0 .13em 0 #047082,0 .22em 0 .04em #1c1027,0 0 0 .12em #241329;font:normal max(21px,5.7 * var(--u)) Wick;min-height:max(42px,11.7 * var(--u));width:max(185px,50 * var(--u));border-radius:.54em;gap:.45em;text-shadow:0 .05em #ffffff5e}
 button.primary:before{content:'';width:.61em;height:.72em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 #caption{margin-top:.8vh;line-height:1.3;color:#ffeacb}
-#more-games{font-size:max(13px,2.9 * var(--u));color:#ffcf84;text-decoration:underline;text-underline-offset:.24em}
+#more-games{font:normal max(14px,3.25 * var(--u))/1 Wick,system-ui;color:#ffda9c;min-height:max(40px,7.2 * var(--u))}
 #buttons{display:flex;position:absolute;top:max(5px,env(safe-area-inset-top),1.75vh);right:max(6px,env(safe-area-inset-right),2vw);gap:max(8px,1.9 * var(--u));z-index:4}
 #stats{height:max(40px,8 * var(--u));position:absolute;top:max(5px,env(safe-area-inset-top),1.75vh);left:2vw;display:flex;align-items:center;gap:.48em;color:#fff4d5;font:normal max(17px,4.3 * var(--u)) Wick;text-shadow:0 .13em #190d23;background:#1e1028ef;padding:.1em .8em .1em .6em;border-radius:12px;border:1.5px solid #ffad4b60}
 #hp{letter-spacing:.04em;color:#ff5262;font-family:Arial,sans-serif;font-weight:bold;line-height:1}
@@ -169,7 +169,6 @@ h2{font:normal max(30px,8 * var(--u))/.96 Wick;letter-spacing:-.01em;color:#fff4
  #logo{top:19%;font-size:13.6vh}
  #options{top:38%;gap:1.85vh}
  #caption{margin-top:1.25vh}
- #more-games{margin-top:-1.5vh}
  #track{left:46%;right:24%;top:7vh}
  #guide{bottom:1%;padding:.26em .8em}
  #box{padding:11px 17px;gap:7px}
@@ -190,15 +189,25 @@ h2{font:normal max(30px,8 * var(--u))/.96 Wick;letter-spacing:-.01em;color:#fff4
  #buttons{gap:8px}
 }
 @media(orientation:portrait) and (max-height:610px){
- #options{top:61%;gap:5px}
+ #options{top:min(61%,100% - 174px);gap:5px}
  #caption{margin-top:4px}
- #more-games{margin-top:-5px}
  #pad{bottom:3%;padding:.7em 2em}
  #guide{bottom:15%;font-size:13px}
 }
 @media (orientation:portrait) and (min-aspect-ratio:3/4){
  #guide{bottom:11%;width:85%;font-size:max(13px,2.4vh);padding:.35em}
  #pad{bottom:1%;min-height:40px;padding:.55em 2em}
+}
+@media(max-height:315px) and (orientation:landscape){
+ #options{top:36%;gap:4px;left:max(27%,101px);width:max(170px,44vw)}
+ #more-games{min-height:32px}
+ #caption{margin-top:0;font-size:12px;line-height:1.1}
+}
+@media(max-height:255px) and (orientation:landscape){
+ #options{top:35%;gap:3px}
+ .select{width:166px}
+ .select button{width:34px;height:34px;min-height:34px}
+ button.primary{min-height:36px;width:164px}
 }
 @media(max-height:315px) and (orientation:landscape){#box{width:min(77vw,350px)} #result{font-size:12px} #guide{font-size:12px}}
 #pad{width:min(74vw,14em);padding-inline:0}

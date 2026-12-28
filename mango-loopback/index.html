@@ -123,11 +123,11 @@ body{margin:0;background:#11284c;overflow:hidden;touch-action:none;overscroll-be
 #app #screen{touch-action:none;cursor:crosshair}
 #burst,#home,#hud{pointer-events:none}
 #app button,#app a{pointer-events:auto;cursor:pointer;touch-action:manipulation;outline:none}
-#app button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.26em;border:none;padding:0 .78em;height:var(--size);flex-shrink:0;min-height:40px;min-width:40px;border-radius:2em;background:linear-gradient(#19e2d0,#03aab8);color:#fff;text-shadow:0 .07em #087988;box-shadow:inset 0 .12em #65fff1,inset 0 -.07em #00879b,0 .17em #114475,0 .17em 0 .095em #102f4c,0 .32em .25em #051d3b75}
+#app button,#app a{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.26em;border:none;padding:0 .78em;height:var(--size);flex-shrink:0;min-height:40px;min-width:40px;border-radius:2em;background:linear-gradient(#19e2d0,#03aab8);color:#fff;text-shadow:0 .07em #087988;box-shadow:inset 0 .12em #65fff1,inset 0 -.07em #00879b,0 .17em #114475,0 .17em 0 .095em #102f4c,0 .32em .25em #051d3b75}
 #app button.hot{background:linear-gradient(#fff276,#ffbb15 65%,#ff9c0d);color:#6c2710;text-shadow:0 .055em #ffe979;box-shadow:inset 0 .11em #ffffbe,inset 0 -.08em #ff8014,0 .16em #cf4c13,0 .16em 0 .085em #132d49,0 .35em .26em #051d3b65}
 #app button:disabled{filter:saturate(.58) brightness(.8);cursor:default}
 #app button:enabled:hover,#app a:hover{filter:brightness(1.08)}
-#app button:enabled:active{translate:0 2px;filter:brightness(.92)}
+#app button:enabled:active,#app a:active{translate:0 2px;filter:brightness(.92)}
 #app button:focus-visible,#app a:focus-visible{outline:3px solid #fffebc;outline-offset:4px}
 #app svg{width:1.11em;height:1.11em;pointer-events:none;flex-shrink:0}
 #app .round,#app #restart{width:var(--size);padding:0;color:#fff;background:#143257de;border:2px solid #a0e8ff90;box-shadow:0 3px #0b285199;text-shadow:0 2px #0f2540}
@@ -143,7 +143,7 @@ h1 span+span{color:#fffaf3;font-size:.80em;text-shadow:0 .051em #54d6e3}
 #app #play{min-width:4.7em}
 #app #play:before{content:"";background:#96360f;clip-path:polygon(5% 0,97% 50%,5% 100%);width:.65em;height:.65em}
 #app #stages{width:1.86em;padding:0}
-#app #more-games{display:inline-flex;justify-content:center;align-items:center;min-height:40px;margin-top:max(9px,3.1vh);background:#112e4de6;border-radius:2em;padding:.35em 1.12em;box-shadow:0 2px #d9ffff67;color:#fff;font:800 clamp(14px,2 * var(--u),28px)/1 Nun,sans-serif;text-decoration:underline;text-underline-offset:.15em;text-decoration-color:#7ae4e79e}
+#app #more-games{height:auto;margin-top:max(10px,3.1vh);padding:.42em 1.1em;font-size:clamp(15px,2.15 * var(--u),28px);text-decoration:none;color:var(--dark);text-shadow:0 .05em #acfff0}
 #status{position:absolute;left:50%;top:var(--edge);height:var(--size);transform:translateX(-50%);gap:max(5px,1 * var(--u));white-space:nowrap}
 .pill{display:flex;align-items:center;gap:.31em;height:90%;border-radius:4em;background:linear-gradient(#194979,#162e53);box-shadow:0 3px #051b3985,inset 0 2px #8cc2e66b;padding:0 .72em}
 .pill b{font-weight:400}

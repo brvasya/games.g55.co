@@ -129,9 +129,9 @@ button:focus-visible,.more:focus-visible{outline:3px solid #ffea55;outline-offse
 h1,#logo{margin:0;display:block;width:100%;height:auto;position:relative}
 #play{width:72%;font-size:clamp(30px,6.66vmin,60px);height:clamp(50px,11.5vmin,90px)}
 .row{display:flex;justify-content:center;align-items:center;gap:var(--gap)}
-.more,#record,.stat,#tip{border:1px solid #8bfff993;background:var(--box);box-shadow:0 4px 9px #00123766}
+#record,.stat,#tip{border:1px solid #8bfff993;background:var(--box);box-shadow:0 4px 9px #00123766}
 #record{padding:.36em 1em;border-radius:24px;color:#eeffff}
-.more{font:800 clamp(14px,2.65vmin,22px) Nun;text-decoration:none;padding:0 1.4em;height:clamp(40px,7.2vmin,60px)}
+.more{font-size:clamp(15px,3.1vmin,25px);text-decoration:none;padding:0 1.25em;height:clamp(40px,7.2vmin,60px)}
 #sound{position:fixed;top:var(--pad);right:var(--pad)}
 .icon{width:var(--u);padding:0}
 .icon svg{width:61%;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -201,6 +201,11 @@ h2{font:clamp(30px,7.5vmin,62px)/1.14 Lilita;color:#ffe266;text-shadow:0 3px #b3
  h1{width:min(78%,52vh)}
 }
 
+@media(max-height:255px) and (min-aspect-ratio:6/5){
+ #stack{gap:7px}#stack h1{width:min(100%,58vh)}
+ #stack button,#stack .more{height:min(40px,17vh)}
+ #stack #play{height:min(44px,20vh);font-size:min(28px,12vh)}
+}
 </style>
 <canvas id="sky"></canvas><canvas id="reef"></canvas><canvas id="scene" aria-label="Crowned octopus"></canvas>
 <main id="home"><section id="stack">

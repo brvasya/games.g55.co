@@ -121,7 +121,7 @@ html,body{margin:0;background:#130e30;color:#fff;width:100%;height:100%;overflow
 #game :is(button,a){font:700 clamp(15px,3.8vmin,30px)/1 var(--body);text-transform:uppercase;letter-spacing:.03em;padding:0 .7em;color:white;background:var(--ink);height:clamp(40px,8.2vmin,72px);border:2px solid #656898;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 .145em 0 #090827;border-radius:.28em;text-decoration:none;white-space:nowrap;touch-action:manipulation}
 #game :focus-visible{outline:3px solid white;outline-offset:3px}
 #game .main{font-size:clamp(21px,5.5vmin,46px);color:var(--ink);background:linear-gradient(176deg,#fff876 12%,#ffcf18 81%);border:.119em solid var(--ink);height:clamp(44px,10.6vmin,85px);box-shadow:0 .1em 0 #ff7842,0 .2em 0 var(--ink);letter-spacing:.016em}
-#game button:enabled:active{translate:0 2px;box-shadow:none}
+#game button:enabled:active,#game a:active{translate:0 2px;box-shadow:none}
 #game button:disabled{cursor:default;opacity:.47}
 @media(hover:hover){#game :is(button:enabled,a):hover{filter:brightness(1.2);border-color:var(--aqua)}}
 #logo{position:absolute;left:9%;top:11%;transform:rotate(-6deg) skewX(-14deg);color:#fffaf5;font:700 min(23.4vh,13vw)/.775 var(--body);letter-spacing:-.033em;text-align:center;text-transform:uppercase;filter:drop-shadow(.046em .058em 0 #121238)}
@@ -131,7 +131,7 @@ html,body{margin:0;background:#130e30;color:#fff;width:100%;height:100%;overflow
 #logo:after{width:87%;top:98%;left:8%;height:6%;background:#ff4053;clip-path:polygon(0 0,100% 0,10% 100%)}
 #actions{position:absolute;left:11%;top:56.5%;width:min(52vh,32vw);transform:skew(-7deg);display:grid;gap:clamp(9px,2.4vh,25px)}
 .row{display:flex;gap:8px}.row>*{flex:1}
-#game #more-games{height:max(40px,6vh);color:white;border:none;text-shadow:0 2px 4px var(--ink);background:transparent;box-shadow:none;text-decoration:underline;text-underline-offset:4px;font:700 clamp(12px,2.4vmin,18px)/1 Montserrat;text-transform:none;letter-spacing:0;transform:skewX(7deg);margin-top:-.33em}
+#game #more-games{height:clamp(40px,6vh,61px);font-size:clamp(15px,3.1vmin,25px);justify-self:center;padding:0 1.15em}
 #game #more-games:hover{color:var(--lemon)}
 #tools{position:absolute;right:max(env(safe-area-inset-right),2.2vw);top:max(env(safe-area-inset-top),2vh);display:flex;gap:6px}
 #game #tools button{padding:0;aspect-ratio:1;height:clamp(40px,8vmin,62px);border:1.5px solid #ffffff52;background:#121438ee;border-radius:27%}
@@ -185,9 +185,8 @@ html,body{margin:0;background:#130e30;color:#fff;width:100%;height:100%;overflow
 }
 @media(max-height:470px) and (min-aspect-ratio:101/100){
  #logo{font-size:21vh;top:8%;left:12%}
- #actions{top:51%;width:max(172px,34vw);left:10%;gap:max(7px,2vh)}
+ #actions{top:min(51%,100% - 143px);width:max(172px,34vw);left:10%;gap:max(7px,2vh)}
  #game #play{height:max(40px,11vh)}
- #game #more-games{margin-top:-8px}
  #overlay section{width:min(370px,80vw);padding:10px 16px}
  #headline{font-size:31px;margin:.05em 0 .18em}
  #info{margin-bottom:.62em}
@@ -238,6 +237,11 @@ html,body{margin:0;background:#130e30;color:#fff;width:100%;height:100%;overflow
  #game #choices button .kept{bottom:2px}
 }
 
+@media(max-height:280px) and (min-aspect-ratio:101/100){
+ #logo{font-size:17vh;top:6%}
+ #game #more-games{height:34px}
+ #actions{top:min(50%,100% - 137px)}
+}
 </style>
 <canvas id="sky"></canvas><canvas id="screen" aria-label="Rooftop basketball court"></canvas>
 <div id="game">

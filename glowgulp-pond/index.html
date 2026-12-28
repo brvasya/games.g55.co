@@ -125,7 +125,7 @@ body *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 #buttons{position:absolute;left:27%;top:61%;transform:translateX(-50%);text-align:center;width:50vw}
 body button,body a{padding:0;outline:none;font:inherit;cursor:pointer;color:inherit;background:none;border:none;pointer-events:auto;text-decoration:none}
 body button:focus-visible,body a:focus-visible{outline:3px solid #fff995;outline-offset:3px}
-body button:active{transform:translateY(3px) scale(.97)}
+body button:active,body a:active{transform:translateY(3px) scale(.97)}
 body button:hover,body a:hover{filter:brightness(1.12)}
 body svg{width:1.1em;height:1.1em;fill:currentColor;display:block}
 .main{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.35em;background:linear-gradient(#d4fc59,#78e62a 58%,#58cf26);border:clamp(3px,.68vmin,6px) solid #1b1544;box-shadow:inset 0 .085em 0 #efffa4,inset 0 -.13em 0 #35a730,0 .11em 0 #1b1544,0 .18em .45em #12033366;border-radius:3em;color:#153332;text-shadow:0 .04em #c3ff72;font:400 clamp(26px,7.6vmin,59px)/1 Lilita,sans-serif;padding:.27em .9em .39em;min-width:5.15em}
@@ -133,6 +133,8 @@ body svg{width:1.1em;height:1.1em;fill:currentColor;display:block}
 .links{display:flex;align-items:center;justify-content:center;margin-top:2.8vmin;color:#fff7db;text-shadow:0 2px 3px #090532,0 1px 6px #080530;white-space:nowrap}
 .links a,.links button{display:inline-flex;gap:.28em;align-items:center;min-height:42px;padding:.28em .58em}
 .links a:after{content:'';display:block;width:.72em;height:.72em;background:currentColor;clip-path:polygon(16% 0,100% 0,100% 84%,80% 84%,80% 36%,15% 100%,0 85%,65% 20%,16% 20%)}
+#buttons .links{width:max-content;margin-inline:auto;background:linear-gradient(#3b558a,#27205b);border-radius:2em;box-shadow:inset 0 2px #8e96f6,0 0 0 2px #1b1544,0 4px #15103b}
+#buttons .links :is(a,button){border-radius:2em}
 .links i{height:.82em;width:2px;background:#b3d9ff70;border-radius:2px}
 #record{position:absolute;top:var(--safe);left:var(--safe);color:#fff5b7;font-size:.94em;text-shadow:0 .1em .2em #120630;line-height:var(--round)}
 #settings{position:absolute;top:var(--safe);right:max(var(--safe),env(safe-area-inset-right));display:flex;gap:1.45vmin}
