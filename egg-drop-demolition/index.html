@@ -230,6 +230,20 @@ body[data-screen=result] #back{filter:brightness(.71) saturate(1.1)}
  #panel[data-view=help],#panel[data-view=lost],#panel[data-view=pause]{font-size:min(4.3vh,14px)}
  #panel .bubble{--sz:34px}
 }
+/* Crowns track independent par clears without replacing old best scores. */
+.crown{fill:#ffdd42;stroke:#8f4516;stroke-width:2.3}
+.levelTile .crown{position:absolute;right:-.21em;top:-.26em;width:1.28em;height:1.28em;transform:rotate(14deg);filter:drop-shadow(0 .06em #693910)}
+.winHead{display:flex;align-items:center;flex-direction:column;gap:max(4px,.75vh)}
+#mastery{font-size:clamp(12px,min(4.4vw,3.55vh),27px);font-weight:700;background:#123548ef;color:white;display:flex;justify-content:center;align-items:center;gap:.4em;padding:.31em 1em;border-radius:4em;line-height:1.15;border:2px solid #ffffff80}
+#mastery.earned{background:#613643;color:#fff1ac;border-color:#ffdb66}
+#mastery .crown{width:1.37em;height:1.37em}
+@media(max-height:420px) and (min-aspect-ratio:89/100){
+ #result{padding:3vh 0 5.5vh}#winText{font-size:8vh}
+ #awards{font-size:7.4vh}
+ #panel[data-view=help]{padding:.74em 1.2em;width:min(83vw,24em);font-size:clamp(12px,4.25vh,16px)}
+ #panel[data-view=help] p{max-width:none}
+}
+@media(max-aspect-ratio:89/100){#winText{font-size:min(9.4vw,6.8vh)}}
 
 </style>
 
@@ -241,6 +255,7 @@ body[data-screen=result] #back{filter:brightness(.71) saturate(1.1)}
 <symbol id="i-sound" viewBox="0 0 32 32"><path d="M3 11h5l7-6q3-2 3 1v20q0 3-3 1l-7-6H3Q1 21 1 19v-6q0-2 2-2"/><path stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none" d="M22 11q4 5 0 10m5-15q7 10 0 20"/></symbol>
 <symbol id="i-mute" viewBox="0 0 32 32"><path d="M3 11h5l7-6q3-2 3 1v20q0 3-3 1l-7-6H3Q1 21 1 19v-6q0-2 2-2"/><path d="m22 12 8 8m-8 0 8-8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/></symbol>
 <symbol id="i-home" viewBox="0 0 32 32"><path d="M2 14 14 3Q16 1 18 3L30 14q2 3-2 3h-2v10q0 2-3 2h-5V19h-5v10H8q-3 0-3-2V17H3q-4 0-1-3"/></symbol>
+<symbol id="i-crown" viewBox="0 0 32 32"><path stroke-linejoin="round" d="M5 24 2 7l8 6 6-10 6 10 8-6-3 17Z"/><path d="M5 27h22" fill="none" stroke-width="3" stroke-linecap="round"/><path stroke="none" fill="#ff6175" d="m16 13 3 4-3 4-3-4Z"/></symbol>
 <symbol id="i-star" viewBox="0 0 32 32"><path d="M14 3q2-4 4 0l4 7 7 1q5 .5 2 4l-6 6 1 7q.7 4-3 2l-7-3.5L9 30q-4 2-3-2l1-7-6-6q-2-3 2-4l7-1Z" stroke-linejoin="round"/></symbol>
 <symbol id="i-grid" viewBox="0 0 32 32"><rect x="3" y="3" width="11.5" height="11.5" rx="3"/><rect x="17.5" y="3" width="11.5" height="11.5" rx="3"/><rect x="3" y="17.5" width="11.5" height="11.5" rx="3"/><rect x="17.5" y="17.5" width="11.5" height="11.5" rx="3"/></symbol>
 <symbol id="i-pad" viewBox="0 0 36 32"><path fill-rule="evenodd" d="M10 6Q5 6 3 12L.7 23q-.5 9 7 3l4.3-4h12l4 4Q36 32 35 23L33 12q-1-6-7-6ZM8 10h3v3h3v3h-3v3H8v-3H5v-3h3Zm18 3a2 2 0 1 0 .1-4 2 2 0 1 0-.1 4Zm-4 5a2 2 0 1 0 0-4 2 2 0 1 0 0 4Z"/></symbol>
@@ -289,7 +304,7 @@ body[data-screen=result] #back{filter:brightness(.71) saturate(1.1)}
  <div class="top center" id="ammo"><i></i><i></i><i></i><span id="progress" class="sr"></span></div>
  <div class="row top right"><button class="bubble" id="restart" aria-label="Retry"><svg><use href="#i-again"/></svg></button><button class="bubble" id="pause" aria-label="Pause"><svg><use href="#i-pause"/></svg></button></div>
  <div class="row bottom left"><button class="bubble" id="undo" aria-label="Undo"><svg><use href="#i-undo"/></svg></button></div>
- <div class="row bottom right"><button class="bubble lemon" id="hint" aria-label="Show hint"><svg><use href="#i-hint"/></svg></button></div>
+ <div class="row bottom right"><button class="bubble lemon" id="hint" aria-label="Show hint (up to two stars)" title="Guided round · Up to 2 stars"><svg><use href="#i-hint"/></svg></button></div>
  <div class="bottom center small" role="status" id="note"></div>
 </div>
 <div id="overlay" hidden>
@@ -300,7 +315,7 @@ body[data-screen=result] #back{filter:brightness(.71) saturate(1.1)}
  </section>
 </div>
 <section id="result" hidden>
- <h2 id="winText"></h2>
+ <div class="winHead"><h2 id="winText"></h2><div id="mastery" role="status"></div></div>
  <div id="winFoot">
  <div id="awards"></div>
  <div class="row"><button id="wonLevels" class="bubble" aria-label="Levels"><svg><use href="#i-grid"/></svg></button><button class="big" id="next">Next level<svg><use href="#i-next"/></svg></button><button class="bubble" aria-label="Retry" id="retry"><svg><use href="#i-again"/></svg></button></div>
@@ -4500,17 +4515,16 @@ stage('Canopy walk',[2.13,5.32],[-3.74,.34],({stack,base})=>{
 });
 stage('Twin arches',[-1.34,5.95],[5.18],({stack,box})=>{
  stack(-2.45,1.18,2.6,2.81);stack(-.41,1.18,2.6,2.81);box(-1.43,5.41,3.93,.54,0);
- stack(2.12,1.58,.68,-1.41,2.41)
+ stack(1.16,1.42,.68,-1.41,2.41);stack(3.2,1.2,.8,2.9)
 });
 stage('Sky landing',[-3.04,5.92],[4.95,2.38],({stack})=>{
- stack(-3.04,1.75,3,1.34,1.58);stack(.0,1.77,1.6,1.48,2.61);stack(2.44,1.26,1.24,1.52)
+ stack(-3.04,1.75,3,1.34,1.58);stack(.0,1.77,1.6,1.48,2.61);stack(2.44,1.26,2.7,2.35)
 });
-stage('Crosswind',[2.35,5.93],[-3.6],({stack,box})=>{
- stack(1.2,1.2,2.14,1.76,-1.45);stack(3.52,1.22,1.97,-1.8,-1.58);
- box(2.32,5.35,4.18,.58,0);stack(-1.09,1.64,.44,-1.79,1.78)
+stage('Crosswind',[3.46,6.04],[-5.44],({stack})=>{
+ stack(3.46,1.61,2.51,1.72,-1.81);stack(.56,1.59,2.77,-2.83);stack(-2.35,1.59,1.06,1.4,2.35)
 });
-stage('The last nest',[-3.36,6.09],[5.34],({stack,base})=>{
- stack(-3.36,1.64,2.65,-1.73,1.71);stack(-.47,1.66,1.05,-1.55,3.2);stack(2.6,1.59,.23,1.22,3.56);base(1.13,.59,2.36)
+stage('The last nest',[-3.36,6.09],[5.34,1.55],({stack,base})=>{
+ stack(-3.36,1.64,2.65,-1.73,1.71);stack(-.47,1.66,1.05,1.55,-3.2);stack(2.6,1.59,.23,-1.22,3.56);base(1.13,.59,2.36)
 });
 ;
 return {Puzzle,stages,dt,r,clamp};
@@ -5136,14 +5150,18 @@ return {resize,sync,show,frame,point,pick,shoot,emit,gun:()=>toScreen(gunBase.x,
 (()=>{
 'use strict';
 if(!Art)return;
-const {Puzzle,dt,stages}=EggGame, solutions=[[[1]], [[2]], [[3, 1]], [[3], [1, 3], [4, 3], [4, 1, 3]], [[3]], [[3, 1], [3, 4, 1], [3, 5, 1], [5, 3, 1]], [[3, 5, 1], [5, 3, 1]], [[4, 5, 2]], [[1]], [[4, 2]], [[6, 1]], [[5, 8, 3], [6, 8, 3], [8, 5, 3], [8, 6, 3]], [[1, 2], [1, 4, 2], [4, 1, 2]], [[4, 2], [5, 2], [4, 5, 2], [5, 4, 2]], [[6, 3], [7, 3], [6, 7, 3], [7, 6, 3]], [[4, 2], [5, 2], [1, 5, 2], [4, 5, 2], [4, 7, 2], [5, 1, 2], [5, 4, 2], [7, 4, 2]], [[1], [8, 1], [8, 2], [8, 9, 1], [8, 9, 2], [9, 1, 8], [9, 2, 8], [9, 8, 1], [9, 8, 2]], [[4, 8, 2], [5, 7, 2], [5, 8, 2], [7, 5, 2], [8, 4, 2], [8, 5, 2]]];
+const {Puzzle,dt,stages}=EggGame, solutions=[[[1]], [[2]], [[3, 1]], [[3], [1, 3], [4, 3], [4, 1, 3]], [[3]], [[3, 1], [3, 4, 1], [3, 5, 1], [5, 3, 1]], [[3, 5, 1], [5, 3, 1]], [[4, 5, 2]], [[1]], [[4, 2]], [[6, 1]], [[5, 8, 3], [6, 8, 3], [8, 5, 3], [8, 6, 3]], [[1, 2], [1, 4, 2], [4, 1, 2]], [[4, 2], [5, 2], [4, 5, 2], [5, 4, 2]], [[6, 3, 9], [7, 3, 9], [7, 9, 3], [9, 7, 3]], [[4, 2, 7], [4, 7, 2], [5, 7, 2], [7, 4, 2], [7, 5, 2]], [[4, 6, 2], [6, 4, 2]], [[4, 8, 2], [8, 4, 2]]];
 const portal=window.G55Portal,$=s=>document.getElementById(s),vis=(id,v)=>$(id).hidden=!v;
 const logo='g55.egg.drop.demolition.1',n=stages.length;
-let save={stars:Array(n).fill(0),muted:false,next:0};
+// Keep original best scores, including those earned before guidance was tracked.
+let save={stars:Array(n).fill(0),crowns:Array(n).fill(false),muted:false,next:0};
+let guided=false;
+const crownCount=()=>save.crowns.filter(Boolean).length;
 try{
  const t=JSON.parse(localStorage.getItem(logo));
  if(t&&Array.isArray(t.stars)){
    save.stars=save.stars.map((_,i)=>[1,2,3].includes(t.stars[i])?t.stars[i]:0);
+   if(Array.isArray(t.crowns))save.crowns=save.crowns.map((_,i)=>save.stars[i]===3&&t.crowns[i]===true);
    save.muted=!!t.muted;
    save.next=Number.isInteger(t.next)&&t.next>=0&&t.next<n?t.next:0;
  }
@@ -5218,7 +5236,7 @@ function pause(){
  bind('resume',closeModal);bind('menu',home);bind('again',()=>start(sim.level));bind('volume',toggleSound);updateSound();bind('how',help)
 }
 function help(){
- modal('help','How to play','<p>Tap a wooden block or drag to aim and release to fire.</p><p>Each shot makes a pink spring. The arrow points the way the egg will bounce.</p><p>Reach the nest in three shots. Prepare the landing pads first!</p><p class="mini">Arrows to aim • Space to fire<br>R to retry • Z to undo • H for a hint</p>',
+ modal('help','How to play','<p>Tap wood or drag to shoot. Arrows show spring direction.</p><p>Reach the nest in three shots. Prepare landing pads first!</p><p>Win at par without hints for a crown. Hints still unlock levels, with up to two stars.</p><p class="mini">Arrows to aim • Space to fire<br>R to retry • Z to undo • H for a hint</p>',
  button('okay',null,'Got it','big'));bind('okay',closeModal)
 }
 function portrait(i){
@@ -5226,12 +5244,12 @@ function portrait(i){
  return '<svg class="tinyDino" viewBox="0 0 44 36" aria-hidden="true"><path d="M16 11q-1-17 10-7l5 9" fill="'+crest+'"/><rect stroke="#13475d" stroke-width="2" fill="'+col+'" x="2" y="5" rx="14" width="40" height="29"/><ellipse fill="'+accent+'" cx="22" cy="25" rx="14" ry="8"/><g fill="#163243"><ellipse cx="12" cy="17" rx="3.3" ry="4.5"/><ellipse cx="32" cy="17" rx="3.3" ry="4.5"/><circle cx="19" cy="24" r="1.45"/><circle cx="25" cy="24" r="1.45"/></g><g fill="white"><circle cx="11" cy="15" r="1.3"/><circle cx="31" cy="15" r="1.3"/></g></svg>'
 }
 function levels(){
- let html='<div id="starsTotal">'+ico('star')+' '+save.stars.reduce((a,b)=>a+b,0)+' / '+(n*3)+' &nbsp; • &nbsp; '+save.stars.filter(Boolean).length+' / '+n+' hatched</div><div id="tiles">';
+ let html='<div id="starsTotal">'+ico('star')+' '+save.stars.reduce((a,b)=>a+b,0)+' / '+(n*3)+' &nbsp; '+ico('crown','crown')+' '+crownCount()+' / '+n+'</div><div id="tiles">';
  for(let i=0;i<n;i++){
    let open=i===0||save.stars[i-1]>0,k=save.stars[i];
-   html+='<button data-l="'+i+'" aria-label="Level '+(i+1)+', '+(k?Toy.babies[i][0]+', '+k+' stars':open?'play':'locked')+'" class="levelTile '+(i===save.next?'current':'')+'" '+(open?'':'disabled')+'>'+(k?'<small>'+(i+1)+'</small>'+portrait(i)+stars(k):open?'<b>'+(i+1)+'</b>':ico('lock'))+'</button>';
+   html+='<button data-l="'+i+'" aria-label="Level '+(i+1)+', '+(k?Toy.babies[i][0]+', '+k+' stars'+(save.crowns[i]?', crowned':''):open?'play':'locked')+'" class="levelTile '+(i===save.next?'current':'')+'" '+(open?'':'disabled')+'>'+(k?'<small>'+(i+1)+'</small>'+portrait(i)+stars(k)+(save.crowns[i]?ico('crown','crown'): ''):open?'<b>'+(i+1)+'</b>':ico('lock'))+'</button>';
  }
- modal('levels','Hatchery',html+'</div>','');
+ modal('levels',crownCount()===n?'Royal Hatchery':'Hatchery',html+'</div>','');
  $('tiles').onclick=e=>{let target=e.target.closest('[data-l]');if(target&&enabled()&&!target.disabled)start(Number(target.dataset.l),[],mode==='home')};
 }
 function status(msg,highlight=false){
@@ -5246,7 +5264,7 @@ function updateHUD(){
  $('pause').disabled=sim.status==='won';
  if(!Art.busy&&sim.status==='ready'){
    let par=solutions[sim.level][0].length;
-   status(sim.history.length?'Choose the next block':sim.lev.tip||sim.lev.title+'  •  '+par+' shot'+(par===1?'':'s')+' for 3 stars')
+   status(guided?'Guided round • Up to 2 stars':sim.history.length?'Choose the next block':sim.lev.tip||sim.lev.title+'  •  '+par+' shot'+(par===1?'':'s')+' for a crown')
  }else if(sim.status==='won')status('Safe landing!');
  else if(sim.status==='lost')status(sim.reason);
  else status(sim.lev.title)
@@ -5256,21 +5274,28 @@ function defaultSelection(){
  for(let t of sim.targets){let q=t.b.getPosition(),d=Math.hypot(p.x-q.x,p.y-q.y);if(d<best){best=d;choice=t.id}}
  return choice;
 }
-function start(i,path=[],ad=false){
- if(!enabled()||i<0||i>=n||!solutions[i]?.length)return;
+function start(i,path=[],ad=false,wasGuided=false){
+ if(G55Boot.active||!enabled()||i<0||i>=n||!solutions[i]?.length)return;
  closeModal();clearInput();bank=delay=0;last=null;showHint=false;
- sim=Puzzle.replay(i,path);selected=defaultSelection();
+ guided=wasGuided;sim=Puzzle.replay(i,path);selected=defaultSelection();
  Art.sync(sim);moveTo('play');$('stageId').textContent='Level '+(i+1);
  updateHUD();tap();if(ad)portal.requestAd()
 }
 function win(){
- const i=sim.level,count=3-Math.max(0,sim.history.length-solutions[i][0].length);
+ const i=sim.level,par=solutions[i][0].length;
+ const count=Math.min(guided?2:3,3-Math.max(0,sim.history.length-par));
+ if(count===3)save.crowns[i]=true;
  save.stars[i]=Math.max(count,save.stars[i]);
  let avail=save.stars.findIndex(c=>!c);
- save.next=avail<0?0:avail;store();
+ // After the campaign, continue at the first uncrowned level on the next visit.
+ save.next=avail<0?Math.max(0,save.crowns.indexOf(false)):avail;store();
  moveTo('result');$('winText').textContent=i+1===n?'All dinos hatched!':Toy.babies[i][0]+' hatched!';
+ const award=$('mastery');
+ award.classList.toggle('earned',count===3);
+ award.innerHTML=count===3?ico('crown','crown')+(crownCount()===n?'Royal Hatchery • All 18 crowns!':'Crown earned • '+crownCount()+' / '+n)
+  :guided?'Guided clear • Retry without hints':'Try '+par+' shot'+(par===1?'':'s')+' for a crown';
  $('awards').innerHTML=stars(count);$('next').innerHTML=(i+1===n?'Hatchery':'Next level')+ico('next');
- tune([523,659,784,1047,1319],.102)
+ tune(count===3?[523,659,784,1047,1319]:[523,659,784],.102)
 }
 function loss(){
  modal('lost',sim.reason+'!', '<p>'+(sim.reason==='Hard landing'?'Let the egg land on pink foam.':sim.reason==='Out of foam'?'Try a different firing order.':'Check the arrows before you shoot.')+'</p>',button('again','again','Try again','big')+'<div class="row">'+button('menu','home','Main menu')+button('rewind','undo','Undo shot')+button('solution','hint','Restart with a hint','bubble lemon')+'</div>');
@@ -5279,16 +5304,18 @@ function loss(){
 }
 function undo(){
  if(!sim||!sim.history.length||Art.busy||mode!=='play'||sim.status==='won')return;
- start(sim.level,sim.history.slice(0,-1))
+ // Undo restores the tower and ammo but keeps this attempt's assistance.
+ start(sim.level,sim.history.slice(0,-1),false,guided)
 }
 function hint(){
  if(!canAim())return;
+ guided=true;
  let choices=solutions[sim.level],path=sim.history,sol=choices.find(x=>path.every((id,i)=>x[i]===id));
  if(!sol){status('Undo a shot to find a better route.',true);tone(309,230);return}
  selected=sol[path.length];showHint=true;
- status('Shoot the highlighted block',true);tone(576,840)
+ status('Guided • Shoot the marked block',true);tone(576,840)
 }
-function canAim(){return mode==='play'&&!overlay&&!portal.blocked&&sim.status==='ready'&&!Art.busy}
+function canAim(){return !G55Boot.active&&mode==='play'&&!overlay&&!portal.blocked&&sim.status==='ready'&&!Art.busy}
 function fire(id){
  if(!canAim()||id===null||!sim.targets.some(t=>t.id===id))return;
  unlock();showHint=false;clearInput();selected=id;Art.shoot(id);
