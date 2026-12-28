@@ -171,10 +171,28 @@ button svg{width:.86em;height:.86em}
 @media(max-height:460px) and (orientation:landscape){#panel{font-size:min(4vw,4.18vh)}#panel.levels,#panel.help{font-size:min(4vw,3.95vh)}}
 @media(max-aspect-ratio:3/4){#panel{font-size:min(4.5vw,3.5vh,30px)}}
 
+#panel p.stamp{display:flex;justify-content:center;align-items:center;gap:.4em;color:#086553;font-weight:700;font-size:max(11px,1em);line-height:1.12;margin:.46em auto}
+#panel .stamp svg{width:1.22em;height:1.22em;flex:none}
+#panel p.stamp.plain{color:#8a4129}
+#list .earned{position:absolute;top:-.36em;right:-.31em;color:white;background:#078677;border:1.5px solid #fcffca;box-shadow:0 .06em .13em #53220966;border-radius:50%;width:1.2em;height:1.2em;display:grid;place-items:center}
+#list .earned svg{width:.87em;height:.87em}
+#hint.used{--top:#ffeac0;--face:#f5d6a6}
+#hint.nudge{outline:2px solid #fffed2;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){#hint.nudge{animation:ask 1.2s infinite alternate}@keyframes ask{to{filter:brightness(1.14);outline-offset:4px}}}
+@media(max-height:460px) and (orientation:landscape){
+ #panel.levels{font-size:min(4vw,3.78vh);width:24em;padding:.97em 1.2em}
+ #panel.levels .line{margin-top:.54em}
+ #panel.levels .note{font-size:.99em;margin-top:.5em}
+ #list{margin:.65em 0;gap:.66em .72em}
+ #panel.result,#panel.paused,#panel.help{width:23em}
+ #panel.result .stars{margin:.08em 0 .27em}
+}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
+<symbol id="i-paw" viewBox="0 0 32 32"><ellipse cx="5" cy="12" rx="3.4" ry="4.6" transform="rotate(-19 5 12)"/><ellipse cx="12" cy="7" rx="3.4" ry="4.6"/><ellipse cx="20" cy="7" rx="3.4" ry="4.6"/><ellipse cx="27" cy="12" rx="3.4" ry="4.6" transform="rotate(19 27 12)"/><path d="M16 14C11 14 5 21 5 25C5 30 9 31 14 29Q16 28 18 29C23 31 27 30 27 25C27 21 21 14 16 14Z"/></symbol>
 <symbol id="i-play" viewBox="0 0 32 32"><path d="M6 5Q6 1 10 3L28 14Q31 16 28 18L10 29Q6 31 6 27Z"/></symbol>
 <symbol id="i-sound" viewBox="0 0 32 32"><path d="M2 12Q2 10 4 10H8L15 4Q18 2 18 6V26Q18 30 15 28L8 22H4Q2 22 2 20Z"/><path class="stroke" d="M22 10Q27 16 22 22M26 6Q35 16 26 26"/></symbol>
 <symbol id="i-mute" viewBox="0 0 32 32"><path d="M2 12Q2 10 4 10H8L15 4Q18 2 18 6V26Q18 30 15 28L8 22H4Q2 22 2 20Z"/><path class="stroke" d="M22 12L30 20M22 20L30 12"/></symbol>
@@ -5034,8 +5052,12 @@ function boardPaint(){
  if(tall&&level===0&&turns===0&&top>u*3.5){
   textAt(fx,'Slide a row to match 3',cx,top-2.99*u,u*.344,'#fffbe6','#733321',u*.09,'Fredoka')
  }
+ if(tall&&level!==rush&&(turns||level)&&top>u*3.5){
+  textAt(fx,save.paws[level]?(asked?'Hint used · Paw kept':'Match 4 for a bonus move'):asked?'Hint used · Try for 3 stars':'Skip Hint to earn a paw',cx,top-2.99*u,u*.344,'#fffbe6','#733321',u*.09,'Fredoka')
+ }
  if(!tall){
   let text=level===rush?['Match 4 for','extra time']:turns===0&&level===0?['Slide a row','to match 3']:['Slide a row','or column'];
+  if(level!==rush&&turns>0)text=save.paws[level]?(asked?['Hint used','Paw kept']:['Match 4 for','a bonus move']):asked?['Hint used','Try for 3 stars']:['Skip Hint to','earn a paw'];
   if(miss>0)text=['Line up 3','of a kind'];
   if(assist&&!assist.first)text=['Try this','slide!'];
   for(let i=0;i<2;i++)textAt(fx,text[i],left,cy+u*(2.091+i*.322),u*.285,'#fffce6','#603022',.075*u,'Fredoka')
@@ -5102,13 +5124,14 @@ function render(){
  dirty=false
 }
 
-let save={muted:false,stars:[],best:0,stage:0},mode='home',dialog='',clock=0,last=null,ctx=null,master=null;
+let save={muted:false,stars:[],paws:[],best:0,stage:0},mode='home',dialog='',clock=0,last=null,ctx=null,master=null;
 const portal=window.G55Portal,saveKey='g55.mochipaw.v1';
 try{
  let data=JSON.parse(localStorage.getItem(saveKey));
  if(data){
   save.muted=!!data.muted;save.best=Math.max(0,Number(data.best)||0);
   for(let i=0;i<rush;i++)save.stars[i]=clamp(data.stars?.[i]|0,0,3);
+  save.paws=recipes.map((_,i)=>!!save.stars[i]&&data.paws?.[i]===true);
   save.stage=clamp(data.stage|0,0,Math.min(save.stars.filter(Boolean).length,rush-1))
  }
 }catch(e){/* Private mode still allows session progress. */}
@@ -5161,17 +5184,21 @@ function guidePage(back){
  '<div class="rule"><b>1</b>Swipe a row or column. The chef slides in the mochi marked Next.</div>'+
  '<div class="rule"><b>2</b>The piece pushed off the other end becomes your next mochi.</div>'+
  '<div class="rule"><b>3</b>Line up 3 or more of one kind to fill the order. Match 4 in a line to earn a move.</div>'+
- '<p class="note">W A S D selects a piece. Arrows slide. Esc pauses. You can undo once per order.</p>'+
+ '<p class="note">W A S D selects. Arrows slide. Esc pauses. Earn a paw by winning without asking for a hint. The first lesson and Undo are free.</p>'+
  '<div class="line"><button class="big" id="okay">Got it</button></div>',back);
  listen('okay',back)
+}
+function pawCount(){return save.paws.filter(Boolean).length}
+function stamp(label,earned=true){
+ return '<p class="stamp'+(earned?'':' plain')+'">'+svg('paw')+label+'</p>'
 }
 function choose(){
  let list='';
  for(let i=0;i<rush;i++){
   let locked=i>0&&!save.stars[i-1];
-  list+='<button id="order'+i+'" aria-label="Order '+(i+1)+'" '+(locked?'disabled':i===save.stage?'class="on"':'')+'>'+(locked?svg('lock'):i+1+starBar(save.stars[i]||0))+'</button>'
+  list+='<button id="order'+i+'" aria-label="Order '+(i+1)+(save.paws[i]?', paw earned':'')+'" '+(locked?'disabled':i===save.stage?'class="on"':'')+'>'+(locked?svg('lock'):i+1+starBar(save.stars[i]||0)+(save.paws[i]?'<i class="earned">'+svg('paw')+'</i>':''))+'</button>'
  }
- openDialog('levels','Cafe orders','<div id="list">'+list+'</div><div class="line"><button id="rush" class="honey">'+svg('play')+' Tea Rush</button></div><p class="note">60 seconds. Match 4 to add time. Best '+save.best+'</p>',clearPanel);
+ openDialog('levels','Cafe orders',stamp(pawCount()+'/'+rush+' · '+(pawCount()===rush?'All paws earned!':'Serve without Hint'))+'<div id="list">'+list+'</div><div class="line"><button id="rush" class="honey">'+svg('play')+' Tea Rush</button></div><p class="note">60 seconds. Match 4 to add time. Best '+save.best+'</p>',clearPanel);
  for(let i=0;i<rush;i++)listen('order'+i,()=>start(i));listen('rush',()=>start(rush))
 }
 function home(){
@@ -5184,6 +5211,7 @@ function pauseGame(){
 function showPause(){
  openDialog('paused','Cafe break',
  '<p>'+(level===rush?'Tea Rush':'Order '+(level+1))+' &nbsp; · &nbsp; '+score+' points</p>'+
+ (level===rush?'':stamp(save.paws[level]?(asked?'Hint used · Paw kept':'Paw already earned'):asked?'Hint used · Restart for a paw':'Serve without Hint for a paw',!asked||save.paws[level]))+
  '<div class="line"><button id="resume" class="big">'+svg('play')+'Resume</button></div>'+
  '<div class="line"><button id="retry">Restart</button><button id="back">Menu</button></div>'+
  '<div class="line"><button id="psound">Sound '+(save.muted?'off':'on')+'</button><button id="tips">Help</button></div>');
@@ -5199,7 +5227,9 @@ function finish(won){
  let rating=sprint||!won?0:1+(moves>=1?1:0)+(moves>=Math.ceil(recipes[level][1]*.3)?1:0);
  const record=sprint&&score>save.best;
  if(sprint)save.best=Math.max(save.best,score);
+ const newPaw=won&&!sprint&&!asked&&!save.paws[level];
  if(won&&!sprint){
+  if(!asked)save.paws[level]=true;
   save.stars[level]=Math.max(save.stars[level]||0,rating);
   save.stage=Math.max(save.stage,Math.min(level+1,rush-1));
  }
@@ -5209,6 +5239,7 @@ function finish(won){
  const info=sprint?'Best '+save.best:won?(lastOne?'All 12 orders served!':moves+(moves===1?' move left  ·  ':' moves left  ·  ')+bestChain+'× best chain'):'Only '+Object.values(goal).reduce((a,b)=>a+b,0)+' mochi left to serve.';
  const next=won&&!sprint;
  openDialog('result',caption,(next?starBar(rating):'')+'<p class="points">'+score+' points</p><p>'+info+'</p>'+
+ (next?stamp((asked?(save.paws[level]?'Hint used · Paw kept':'Hint used · Replay for a paw'):newPaw?(pawCount()===rush?'All paws earned!':'Paw earned!'):'Hint-free win')+' · '+pawCount()+'/'+rush,!asked||save.paws[level]):'')+
  (next&&rating<3?'<p class="note">Finish with '+Math.ceil(recipes[level][1]*.3)+' moves left for 3 stars.</p>':'')+
  '<div class="line"><button id="action" class="big">'+svg('play')+(next?(lastOne?'Tea Rush':'Next order'):'Try again')+'</button></div>'+
  '<div class="line">'+(next?'<button id="again">Replay</button>':!won&&previous&&canUndo?'<button id="takeback">Undo</button>':'')+'<button id="menu">Menu</button></div>');
@@ -5217,6 +5248,7 @@ function finish(won){
  if($('takeback'))listen('takeback',()=>{clearPanel();mode='play';anim={kind:'idle'};undoMove()})
 }
 
+let asked=false;
 let level=0,grid=[],goal={},flavors=4,moves=0,score=0,chain=0,bestChain=0,turns=0,bonus=false,timeLeft=60;
 let anim={kind:'idle'},cheer=0,miss=0,sparks=[],popGoal=[0,0,0,0,0];
 let drag=null,cursor=-1,assist=null,previous=null,canUndo=true,waiting=0,elapsed=0,rndState=0,firstTry=true;
@@ -5235,6 +5267,8 @@ function refresh(){
 function start(k,ad=true){
  if(portal.adActive||document.hidden)return;
  clearPanel();portal.setPaused(false);clearControls();unlock();mode='play';level=k;
+ asked=false;$('hint').classList.remove('used','nudge');
+ $('hint').setAttribute('aria-label',k===rush?'Show a hint':'Show a hint. Serve without Hint to earn a paw.');
  const tutorial=k===0&&!save.stars[0];
  const recipe=level===rush?[5,0,{}]:recipes[level];
  flavors=recipe[0];moves=recipe[1];goal={...recipe[2]};
@@ -5256,6 +5290,10 @@ function undoMove(){
 function hint(){
  if(ready()){
   let q=suggest(grid,goal).line;
+  if(level!==rush){
+   asked=true;$('hint').classList.remove('nudge');$('hint').classList.add('used');
+   $('hint').setAttribute('aria-label','Show another hint. This attempt is assisted.');
+  }
   assist={line:q,time:clock};
   $('report').textContent='Slide '+(q.dx?'row ':'column ')+(q.lane+1)+' '+['right','left','down','up'][q.i%4]+'.';
   cursor=-1;waiting=0;dirty=true
@@ -5323,6 +5361,7 @@ window.addEventListener('keydown',e=>{
 });
 function shove(line){
  if(!ready())return;
+ $('hint').classList.remove('nudge');
  previous={grid:grid.slice(),moves,score,goal:{...goal},turns,bestChain,rndState};
  chain=0;turns++;miss=waiting=0;assist=null;bonus=false;
  if(level!==rush)moves--;
@@ -5372,7 +5411,7 @@ function advance(dt){
   if(level===rush&&timeLeft<=0)return finish(true);
   if(!drag)waiting+=dt;
   if(assist&&!assist.first&&clock-assist.time>4.56){assist=null;waiting=0}
-  if(level!==rush&&!assist&&cursor<0&&!drag&&waiting>(level===0?5.6:11.5))hint();
+  $('hint').classList.toggle('nudge',level!==rush&&!assist&&cursor<0&&!drag&&waiting>(level===0?5.6:11.5));
   return
  }
  anim.t+=dt;

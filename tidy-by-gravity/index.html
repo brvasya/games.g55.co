@@ -241,9 +241,79 @@ h2{font:400 min(8vw,6.1vh)/1.13 Titan;margin:.28em -.2em .18em}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* Two independent room maps. Ribbons mark the best clear without a hint. */
+#challenge{position:absolute;z-index:1;left:var(--pad);top:var(--pad);background:linear-gradient(#fff9d9,#ffdb72);gap:.28em;border-radius:2em;padding:0 .83em 0 .48em;color:#64311d;border:2px solid var(--ink);box-shadow:0 .18em var(--ink),inset 0 -.22em #f8ae37;font:700 clamp(13px,2.55vmin,25px) Fred;height:max(40px,var(--ring))}
+#challenge svg{width:1.65em;height:1.65em}
+#solo,#desc strong,.levelcard #desc{display:inline-flex;align-items:center;justify-content:center;gap:.32em;font-weight:700}
+#solo{border-radius:2em;background:#fff3c5;box-shadow:0 .16em var(--ink);font-size:max(12px,min(1.8vw,3vh));padding:.22em .58em .22em .34em}
+#solo svg,#desc svg{width:1.38em;height:1.38em}
+#solo.assisted{background:#204458;color:#fff}
+#desc strong{margin-top:.18em;color:#006f68}
+#card.levelcard #heading{display:flex;gap:.4em;font:700 clamp(13px,3vmin,24px) Fred;margin:.38em 0}
+#heading button{padding:.25em .85em;min-height:2.5em;background:#ffe3a9;color:#622d24;border-radius:1.5em;box-shadow:inset 0 -.2em #efb85d}
+#heading button[aria-pressed=true]{background:#126673;color:white;box-shadow:inset 0 -.2em #0b414c}
+#card.levelcard #desc{margin:0 0 .28em;font-size:max(12px,min(4vw,3vh));color:#164956}
+#rooms button .badge{position:absolute;width:1.06em;height:1.06em;top:-.2em;right:-.15em}
+#rooms button.sel:has(.badge){background:#a0ece0;box-shadow:0 .1em var(--ink),inset 0 -.16em #4bbfb5}
+.more{min-height:40px;min-width:126px;font-size:max(13px,calc(var(--size)*.426))}
+#card{max-height:94vh}
+@media(max-aspect-ratio:11/10){
+ #challenge{top:calc(var(--pad) + var(--ring) + 2.45vmin);width:var(--ring);height:var(--ring);padding:0;font-size:0;border-radius:50%;box-shadow:0 3px var(--ink),inset 0 -4px #f8ae37}
+ #challenge svg{width:61%;height:61%}
+ #solo{font-size:max(12px,min(3.65vw,2.25vh))}
+ #readout{gap:.72vh}
+ #card.levelcard{max-width:94vw}
+}
+@media(max-height:475px) and (min-aspect-ratio:11/10){
+ #challenge{font-size:12px;min-width:40px;border-radius:50%;width:var(--ring);height:var(--ring);font-size:0;padding:0;box-shadow:0 3px var(--ink),inset 0 -4px #f8ae37}
+ #challenge svg{width:66%;height:66%}
+ #stage[data-mode=home] #actions{top:75%;gap:2.9vh}
+ #stage[data-mode=home] #play{min-height:37px}
+ #note,.tracker{font-size:max(12px,3.65vh)}
+ #card{width:min(82vw,106vh);font-size:max(12px,3.25vh);padding:3.6vh 4vh}
+ #card.levelcard{width:min(92vw,121vh);padding:2.65vh 4vh 4.4vh}
+ #card.levelcard #heading{margin:.14em 0 .28em}
+ #card.levelcard #ribbon{font-size:12px}
+ #rooms{gap:1.5vh;margin-top:0}
+ #rooms button{aspect-ratio:auto;height:16.2vh}
+ #subactions{margin-top:2.6vh}
+ #stars{margin:.29em 0 .1em;font-size:1.85em}
+ #desc{margin:.12em 0 .42em}
+ #card .candy{--size:max(34px,12.1vh)}
+ #card[data-panel=help] #desc{line-height:1.16}
+}
+@media(max-aspect-ratio:11/10) and (min-aspect-ratio:4/5) {
+ #rooms button{aspect-ratio:auto;height:12vh}
+ #card.levelcard{padding:3vmin}
+ #card{padding:4vmin;font-size:3vmin}
+ #card[data-panel=help]{width:87vw}
+}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:11/10) {
+ #readout{display:grid;grid-template-columns:auto auto;column-gap:2vw;row-gap:.6vh;top:2.3vh}
+ #solo{grid-column:2;grid-row:1/3;align-self:center}
+ #note,.tracker{font-size:max(12px,2.55vh)}
+ #model-home{height:min(56vw,35vh);width:min(56vw,35vh);top:52.6%}
+ #actions{top:85.8%;gap:2.7vh}
+}
+@media(min-aspect-ratio:11/10) and (max-aspect-ratio:8/5) and (max-width:540px) {
+ :root{--board:min(46vw,74vh);--pad:2.25vmin}
+ #solo,.tracker{padding:.35em .38em;font-size:clamp(11px,3vw,13px);gap:.17em}
+ #solo{max-width:24.5vw;line-height:1}
+ #par{padding-left:.19em}
+ #model-home{width:35vw;height:35vw;left:68%;top:53%}
+ #wordmark,#actions{left:25.6%}
+ #wordmark{width:40vw}
+}
+@media(min-aspect-ratio:11/10) and (min-height:262px) and (max-height:440px) {
+ :root{--ring:clamp(38px,11vh,44px)}
+ #tools{top:24%;gap:2.5vh}
+ #challenge{height:var(--ring)}
+}
+
 </style>
 
 <svg id="shapes" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="rosette" viewBox="0 0 32 34"><path d="M7 18l-3 14 7-3 4 4 2-11 2 11 4-4 6 3-4-14" fill="#da324d" stroke="#542241" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="13" r="12" fill="#ffd22e" stroke="#5c3143" stroke-width="2"/><path d="M16 4l2.5 5.3 6 .9-4.4 4.2 1 5.7L16 17.5 10.8 20l1-5.7-4.4-4.2 6-.9z" fill="#fffbee" stroke="#ec8818" stroke-width="1.4"/></symbol>
  <symbol id="playicon" viewBox="0 0 32 32"><path d="M6 5Q6 1 10.2 3.1L29 13.4Q32.1 16 29 18.6L10.2 28.9Q6 31 6 27Z"/></symbol>
  <symbol id="grid" viewBox="0 0 32 32"><rect x="2" y="2" width="12" height="12" rx="3"/><rect x="18" y="2" width="12" height="12" rx="3"/><rect x="2" y="18" width="12" height="12" rx="3"/><rect x="18" y="18" width="12" height="12" rx="3"/></symbol>
  <symbol id="speaker" viewBox="0 0 32 32"><path d="M2 12Q2 10 4 10H8L15 4Q18 2 18 6V26Q18 30 15 28L8 22H4Q2 22 2 20Z"/><path d="M22 11Q26 16 22 21M26 6Q34 16 26 26" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
@@ -267,6 +337,7 @@ h2{font:400 min(8vw,6.1vh)/1.13 Titan;margin:.28em -.2em .18em}
   <canvas id="screen" aria-label="Rotating 3D toy room"></canvas>
   <canvas id="effects" aria-hidden="true"></canvas>
   <main id="home">
+    <button id="challenge" aria-label="Challenge rooms" title="Play the challenge rooms"><svg aria-hidden="true"><use href="#rosette"/></svg>Challenge</button>
     <section id="wordmark">
       <h1 aria-label="Tidy by Gravity"><svg viewBox="0 0 570 336" id="logo" aria-hidden="true"></svg></h1>
     </section>
@@ -282,7 +353,7 @@ h2{font:400 min(8vw,6.1vh)/1.13 Titan;margin:.28em -.2em .18em}
     <button class="bubble" id="pause" title="Pause" aria-label="Pause"><svg><use href="#pauseicon"/></svg></button>
   </div>
   <section id="hud" hidden>
-    <div id="readout"><div id="roomname">ROOM 01</div><div class="tracker"><span id="progress">0 moves</span><span id="par"></span></div></div>
+    <div id="readout"><div id="roomname">ROOM 01</div><div class="tracker"><span id="progress">0 moves</span><span id="par"></span></div><div id="solo"></div></div>
     <div id="tools">
       <button class="bubble" id="undo" aria-label="Undo" title="Undo (Z)"><svg><use href="#undoicon"/></svg></button>
       <button class="bubble" id="restart" aria-label="Restart room" title="Restart room (R)"><svg><use href="#retry"/></svg></button>
@@ -4410,6 +4481,81 @@ const ROOMS = [
   ]
 ];
 ;
+const CHALLENGES = [
+  [
+    "Twin Shelves",
+    ".#..D/d...#/b..../...../.B..."
+  ],
+  [
+    "Pocket Park",
+    ".#.../...../d##../...B./b..D."
+  ],
+  [
+    "The Window Seat",
+    "...../...#./..B../#.#../#.dbD"
+  ],
+  [
+    "Hopscotch",
+    "#...#/..D.b/.r#d./...../.#B.R"
+  ],
+  [
+    "Hideaway",
+    "...Bb/.r.d#/.#.../...../#.R.D"
+  ],
+  [
+    "Trading Places",
+    "db.../...##/.B.r#/.D.../R#..."
+  ],
+  [
+    "The Toy Chest",
+    "...../.b.dD/..B.#/.RO../#P#.r"
+  ],
+  [
+    "Soft Landing",
+    "....#/#.D.d/.R#../.bPB./...rO"
+  ],
+  [
+    "Over and Under",
+    "..b../....#/..#../.R.O./DdrBP"
+  ],
+  [
+    "Laundry Day",
+    "...../P..##/.r..#/..RD./OdBb."
+  ],
+  [
+    "Zigzag Alley",
+    "#r.d#/...../R...P/D.b../OB.#."
+  ],
+  [
+    "The Side Door",
+    "....P/R#.../d...r/.B.b./.#O.D"
+  ],
+  [
+    "Three Storeys",
+    "#.#.../.r.#.P/b...../.O..../d#..../.D..RB"
+  ],
+  [
+    "Midnight Train",
+    "...b../.#..../.O..../#DP#../.r..#./d.B..R"
+  ],
+  [
+    "The Clock Tower",
+    "d#P.../....../...#../O..#../##Rb../.rD.B."
+  ],
+  [
+    "Rolling Thunder",
+    "..##../...d.P/....D./.#r.R./..###./...BbO"
+  ],
+  [
+    "Moon Base",
+    "..R.../b.#..#/..#.../#.D.d./..#.O./...PrB"
+  ],
+  [
+    "The Grand Finale",
+    "d..#b./.#...R/r....P/..O.../..B.../D.#.#."
+  ]
+];
+;
 const ToyScene = (canvas) => {
   'use strict';
   const T = T3D, pi=Math.PI, TAU=pi*2, ROT=pi/2;
@@ -4823,6 +4969,19 @@ const ToyScene = (canvas) => {
     const val=JSON.parse(localStorage.getItem(storageKey));
     if(val&&Array.isArray(val.stars)&&Array.isArray(val.best)&&Number.isInteger(val.next)&&val.next>=0&&val.next<count)progress=val;
   }catch{}
+  // Earlier saves only record stars and best moves. Both tracks start with unearned ribbons.
+  const bonus=progress.challenge;
+  if(!bonus||!Array.isArray(bonus.best)||!Array.isArray(bonus.stars)||!Number.isInteger(bonus.next)||bonus.next<0||bonus.next>=count)
+    progress.challenge={stars:[],best:[],next:0};
+  for(const track of [progress,progress.challenge]){
+    const saved=track.solo;
+    track.solo=Array.from({length:count},(_,i)=>Number.isInteger(saved?.[i])&&saved[i]>0&&track.stars[i]?saved[i]:0);
+  }
+  let challenge=false,usedHint=false;
+  const record=()=>challenge?progress.challenge:progress;
+  const layouts=()=>challenge?CHALLENGES:ROOMS;
+  const stageName=()=> (challenge?'Trial ':'Room ')+pad(level);
+  const ribbons=track=>track.solo.filter(Boolean).length;
   const store=()=>{try{localStorage.setItem(storageKey,JSON.stringify(progress))}catch{}};
   const pad=i=>('0'+(i+1)).slice(-2);
   function titleArt(){
@@ -4897,7 +5056,7 @@ const ToyScene = (canvas) => {
   let time=0,last=null,mode='',modal='',drag=null,queued=null,history=[],level=0,par=0;
   let board,pose,spin=0,motion=null,heldHint='',note='',ending=0,wiggle=0;
   let action=null,onClose=null,returnFocus=null;
-  const adOrHidden=()=>portal.adActive||document.hidden;
+  const adOrHidden=()=>G55Boot.active||portal.adActive||document.hidden;
   function clearInput(){drag=null;queued=null;}
   portal.connect({clearInput,resetClock(){last=null},syncAudio},{muted:!!progress.muted});
   const stars=n=>[0,1,2].map(i=>icon('star','star'+(i<n?' on':''))).join('');
@@ -4958,30 +5117,42 @@ const ToyScene = (canvas) => {
     if(focus?.isConnected&&focus.offsetParent)focus.focus({preventScroll:true});
   }
   function menu(){
-    close();resetVisuals();setMode('home');
+    close();resetVisuals();challenge=false;setMode('home');
     board=P.parse('R..B/..../D..b/r.d.');pose=P.initial(board);
     renderer.setRoom(board,true,0);
     $('play').querySelector('span').textContent='PLAY';
     renderer.align();paint();
   }
-  function begin(i,newRun=false){
-    if(i<0||i>=count)return;
+  function begin(i,newRun=false,trial=challenge){
+    if(adOrHidden()||i<0||i>=count)return;
+    const track=trial?progress.challenge:progress;
+    if(i&&!track.stars[i-1])return;
+    challenge=trial;usedHint=false;
     close();level=i;resetVisuals();history=[];setMode('game');
-    board=P.parse(ROOMS[i][1]);pose=P.initial(board);par=P.solve(board,pose).length;
-    renderer.setRoom(board,false,Math.floor(level/6));
+    board=P.parse(layouts()[i][1]);pose=P.initial(board);par=P.solve(board,pose).length;
+    const palette=(Math.floor(level/6)+(challenge?2:0))%3;
+    stage.dataset.theme=String(palette);
+    renderer.setRoom(board,false,palette);
     showHUD();paint();tap();
     if(newRun)portal.requestAd();
   }
   function message(){
     if(note)return note;
+    if(challenge&&level===0)return history.length?'Match each toy to its basket':'Clear without hints for a ribbon';
+    if(challenge&&level<6)return layouts()[level][0];
     if(level===0)return history.length?'Match each toy to its basket':'Turn the room to match toys and baskets';
     if(level===1)return 'Swipe left or right to turn the room';
     if(level===3)return 'Match all three toys';
     if(level>=6&&board.pig>=0)return 'Keep the bowling ball away from the piggy bank';
-    return ROOMS[level][0];
+    return layouts()[level][0];
   }
   function showHUD(){
-    $('roomname').textContent='ROOM '+pad(level);
+    $('roomname').textContent=stageName().toUpperCase();
+    const best=record().solo[level];
+    $('solo').classList.toggle('assisted',usedHint);
+    $('solo').innerHTML=usedHint?icon('bulb')+'Hint used':icon('rosette')+(best?'Solo best '+best:'No hints');
+    $('solo').title=usedHint?'Restart to try for a ribbon':'Finish without hints to earn a ribbon';
+    $('hint').title=usedHint?'Show another hint (H)':'Show a hint (H). Stars still count, ribbons need a fresh try.';
     $('progress').textContent=history.length+(history.length===1?' move':' moves');
     $('par').innerHTML=icon('star')+par;
     $('par').title='Finish in '+par+' moves to earn 3 stars';
@@ -4996,6 +5167,7 @@ const ToyScene = (canvas) => {
     if(!modal)returnFocus=document.activeElement;
     clearInput();modal=id;action=handler;onClose=closeAction;
     if(['pause','help','levels'].includes(id))portal.setPaused(true);
+    $('card').dataset.panel=id;
     $('overlay').hidden=false;$('card').className=id==='levels'?'levelcard':'';
     $('home').inert=$('hud').inert=true;document.querySelector('.topbuttons').inert=true;
     $('ribbon').textContent=ribbon;$('heading').textContent=head;
@@ -5014,49 +5186,72 @@ const ToyScene = (canvas) => {
   function how(){
     const ingame=mode==='game';tap();
     modalCard('help','Quick guide','How to play',
-     'Use the turn buttons, swipe sideways or press ← → to rotate the room.<br><br>Slide each toy into its matching basket. Keep the bowling ball away from the piggy bank.<br><br>Meet the gold move target for three stars. Undo and hints are free.',
+     'Swipe or press ← → to turn the room. Match toys to baskets. Keep the ball away from the piggy bank.<br><br>Meet the target for three stars. Undo and hints are free.<br><br>Earn a ribbon without hints. Try Challenge for 18 new puzzles.',
      'Got it',ingame?pause:close,[],ingame?pause:close);
   }
   function pause(){
     if(mode!=='game'||adOrHidden()||ending)return;
-    modalCard('pause','Room '+pad(level),'Paused',ROOMS[level][0],icon('playicon')+'Resume',close,
+    modalCard('pause',stageName(),'Paused',layouts()[level][0]+'<br>'+(usedHint?'Hint used · Restart for a ribbon':'Finish without hints for a ribbon'),icon('playicon')+'Resume',close,
       [['house','Home',menu],['grid','Choose room',picker],['retry','Restart room',()=>begin(level)],['helpicon','How to play',how]],close);
   }
-  function picker(){
-    const previous=modal,back=()=>previous==='pause'?pause():previous==='win'||previous==='lost'?menu():close();
-    modalCard('levels',progress.stars.reduce((a,x)=>a+(x||0),0)+' / '+3*count+' stars','Choose room','','',null,[],back);
-    for(let i=0;i<count;i++){
-      const btn=document.createElement('button'),locked=i>0&&!progress.stars[i-1];
-      btn.setAttribute('aria-label','Room '+(i+1)+' '+ROOMS[i][0]+(locked?', locked':', '+(progress.stars[i]||0)+' stars'));
-      btn.title=ROOMS[i][0]+(progress.best[i]?' · Best '+progress.best[i]:'');
-      btn.disabled=locked;btn.className=i===progress.next?'sel':'';
-      btn.innerHTML=locked?icon('lock'):(i+1)+'<span class="mini">'+stars(progress.stars[i]||0)+'</span>';
-      btn.onclick=()=>{if(!adOrHidden()){unlock();begin(i,mode==='home')}};
-      $('rooms').append(btn);
+  function picker(trial=challenge){
+    const previous=modal;
+    const back=previous==='pause'?pause:previous==='win'||previous==='lost'?menu:close;
+    function draw(extra){
+      const track=extra?progress.challenge:progress, set=extra?CHALLENGES:ROOMS;
+      const total=track.stars.reduce((a,x)=>a+(x||0),0);
+      modalCard('levels',total+' / '+3*count+' stars',extra?'Challenge':'Rooms','','',null,[],back);
+      const tabs=$('heading');tabs.replaceChildren();
+      for(const [key,name] of [[false,'Rooms'],[true,'Challenge']]){
+        const b=document.createElement('button');
+        b.textContent=name;b.id=key?'trialsTab':'roomsTab';
+        b.setAttribute('aria-pressed',String(key===extra));
+        b.onclick=()=>{if(!adOrHidden()&&key!==extra){tap();draw(key);$(b.id).focus({preventScroll:true})}};
+        tabs.append(b);
+      }
+      $('desc').innerHTML=icon('rosette')+ribbons(track)+'/'+count+' · Clear without hints';
+      for(let i=0;i<count;i++){
+        const btn=document.createElement('button'),locked=i>0&&!track.stars[i-1];
+        const label=(extra?'Trial ':'Room ')+(i+1)+' '+set[i][0];
+        const solo=track.solo[i]?', ribbon in '+track.solo[i]+' moves':'';
+        btn.setAttribute('aria-label',label+(locked?', locked':', '+(track.stars[i]||0)+' stars'+solo));
+        btn.title=label+(track.best[i]?' · Best '+track.best[i]:'')+solo;
+        btn.disabled=locked;btn.className=i===track.next?'sel':'';
+        btn.innerHTML=locked?icon('lock'):(i+1)+'<span class="mini">'+stars(track.stars[i]||0)+'</span>'+(solo?icon('rosette','badge'):'');
+        btn.onclick=()=>{if(!adOrHidden()){unlock();begin(i,mode==='home',extra)}};
+        $('rooms').append(btn);
+      }
     }
+    draw(trial);
   }
   function finish(){
     ending=0;queued=null;
     if(pose.lost){
-      modalCard('lost','Room '+pad(level),'Oh, crumbs!','The bowling ball hit the piggy bank.<br>Try the other direction.',icon('undoicon')+'Undo',()=>{close();undo()},[['house','Home',menu],['retry','Restart room',()=>begin(level)]]);
+      modalCard('lost',stageName(),'Oh, crumbs!','The bowling ball hit the piggy bank.<br>Try the other direction.',icon('undoicon')+'Undo',()=>{close();undo()},[['house','Home',menu],['retry','Restart room',()=>begin(level)]]);
     }else{
       const moves=history.length,score=moves<=par?3:moves<=par+2?2:1;
-      progress.stars[level]=Math.max(progress.stars[level]||0,score);
-      progress.best[level]=Math.min(progress.best[level]||99999,moves);
-      const lastRoom=level===count-1;
-      progress.next=Math.min(count-1,Math.max(progress.next,level+1));
+      const t=record(),lastRoom=level===count-1;
+      t.stars[level]=Math.max(t.stars[level]||0,score);
+      t.best[level]=Math.min(t.best[level]||Infinity,moves);
+      const previous=t.solo[level];
+      if(!usedHint)t.solo[level]=Math.min(previous||Infinity,moves);
+      t.next=Math.min(count-1,Math.max(t.next,level+1));
       store();
-      let msg=moves+' moves · Best '+progress.best[level]+' · Target '+par;
-      if(lastRoom)msg+=' <br>'+progress.stars.reduce((s,x)=>s+(x||0),0)+' of '+count*3+' stars collected';
-      modalCard('win','Room '+pad(level),lastRoom?'All rooms tidy!':score===3?'Perfect!':'Room tidy!',msg,
-        lastRoom?'All rooms':'Next room',lastRoom?picker:()=>begin(level+1),[['house','Home',menu],['retry','Play again',()=>begin(level)],...lastRoom?[]:[['grid','Choose room',picker]]],null,score);
+      const n=ribbons(t), complete=n===count&&!previous&&!usedHint;
+      let msg=moves+' moves · Best '+t.best[level]+' · Target '+par;
+      const label=usedHint?'Hint used · Replay for a ribbon':!previous?'Ribbon earned':moves<previous?'New solo best':'Solo clear';
+      msg+='<br><strong>'+(usedHint?'':icon('rosette'))+label+(usedHint?'':' · '+n+'/'+count)+'</strong>';
+      if(lastRoom)msg+='<br>'+t.stars.reduce((s,x)=>s+(x||0),0)+' of '+count*3+' stars collected';
+      const headline=complete?'All ribbons!':lastRoom?(challenge?'Trials complete!':'All rooms tidy!'):score===3?'Perfect!':challenge?'Trial cleared!':'Room tidy!';
+      modalCard('win',stageName(),headline,msg,
+        lastRoom||complete?'All rooms':challenge?'Next trial':'Next room',lastRoom||complete?picker:()=>begin(level+1),[['house','Home',menu],['retry','Play again',()=>begin(level)],...lastRoom||complete?[]:[['grid','Choose room',picker]]],null,score);
     }
   }
   function hint(){
     if(mode!=='game'||motion||ending||modal)return;
     const path=P.solve(board,pose);
     heldHint=path?.[0]||'';
-    if(heldHint)note=heldHint==='L'?'Turn left':'Turn right';
+    if(heldHint){usedHint=true;note=(heldHint==='L'?'Turn left':'Turn right')+' · Stars still count'}
     else note='No way through here. Undo or restart.';
     tap();showHUD();
   }
@@ -5149,7 +5344,8 @@ const ToyScene = (canvas) => {
     if(!modal&&(moving||ending||!reduce&&now-lastPaint>=33||lastPaint<0)){paint();lastPaint=now}
     if(particles.length)paintEffects(dt);
   }
-  button('play',()=>begin(progress.next,true));
+  button('challenge',()=>{tap();picker(true)});
+  button('play',()=>begin(progress.next,true,false));
   button('pause',()=>{tap();pause()});
   button('sound',()=>{progress.muted=!progress.muted;portal.setMuted(progress.muted);showSound();store();tap()});
   button('levels',()=>{tap();picker()});button('help',how);

@@ -160,6 +160,14 @@ body{margin:0;overflow:hidden;background:#60ccef}
 @media (max-height:500px){
   #game :is(#sound,#help,#pause,#undo,#hint,#stamp):after{content:"";position:absolute;inset:-4px}
 }
+#game .medal{width:1.3em;height:1.52em;flex-shrink:0}
+#postmark{width:100%;display:flex;align-items:center;justify-content:center;gap:.33em;border-radius:2em;background:#c3f8ec;color:#075759;font-size:.88em;padding:.27em .38em;line-height:1.12}
+#postmark.off{background:#ffe6af;color:#85401a;padding:.45em}
+#panel #grid button{position:relative}
+#panel #grid .solo{background:#99f8e6;box-shadow:0 3px #0e9e93}
+#game #grid .medal,#game #hint .medal{position:absolute;right:-.54em;top:-.59em;width:1.1em;height:1.28em}
+#game #hint.helped .medal{display:none}
+#panel section{padding:.82em .95em;row-gap:.48em}
 
 </style>
 
@@ -184,6 +192,7 @@ body{margin:0;overflow:hidden;background:#60ccef}
     <section>
       <h2 id="heading"></h2>
       <div id="sub"></div>
+      <div id="postmark" hidden></div>
       <div id="grid" hidden></div>
       <button id="resume" class="gold">Resume</button>
       <button id="next" class="gold">Next route</button>
@@ -679,6 +688,23 @@ const lastRoute=levels.length-1;
 let ac, master, muted=false, prev=null, l, s, tip=-1, armed=false, history=[], elapsed=0;
 let active=0, stars=levels.map(()=>0), cap=0, plan, recovery=0, queued=null, touch=null;
 
+// A postmark records a delivery without requesting a move, independent of stars.
+let asked=false;
+let postmarks=levels.map(()=>0);
+const earned=()=>postmarks.filter(Boolean).length;
+const countMarks=()=>earned()+' / '+levels.length+' postmarks';
+const medal='<svg class="medal" viewBox="0 0 30 35" aria-hidden="true"><path d="M8 20 5 33l10-4 10 4-3-13" fill="#21cbd2" stroke="#122e62" stroke-width="2"/><circle cx="15" cy="14" r="13" fill="#0c938b" stroke="#122e62" stroke-width="2"/><circle cx="15" cy="14" r="10.5" fill="none" stroke="#6dffec"/><path d="M9 14l4 4 8-9" stroke="white" stroke-width="3.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function markText(text,off=false){
+  const el=$('postmark');
+  el.hidden=false;
+  el.classList.toggle('off',off);
+  el.innerHTML=(off?'':medal)+text;
+}
+function attempt(){
+  $('hint').classList.toggle('helped',asked);
+  $('hint').title=asked?'Show the next move':'Show the next move and forgo this postmark';
+}
+
 // Recover valid scores and mute independently. An invalid route must never
 // be used as an array index or unlock a route that has not been reached.
 try {
@@ -687,12 +713,18 @@ try {
   if(Array.isArray(v?.stars)){
     stars=stars.map((_,i)=>Number.isInteger(v.stars[i]) && v.stars[i]>=1 && v.stars[i]<=3 ? v.stars[i] : 0);
   }
+  if(Array.isArray(v?.postmarks)){
+    postmarks=postmarks.map((_,i)=>{
+      const n=v.postmarks[i],par=levels[i].par;
+      return stars[i] && Number.isInteger(n) && n>=par && n<=par+Math.max(3,Math.ceil(par*.45)) ? n : 0;
+    });
+  }
   const next=stars.indexOf(0);
   active=Number.isInteger(v?.active) && v.active>=0 && v.active<=lastRoute && (!v.active || stars[v.active-1])
     ? v.active : Math.max(0,next);
 } catch {}
 function save(){
-  try { localStorage.setItem('sealMail1',JSON.stringify({stars,muted,active})) } catch {}
+  try { localStorage.setItem('sealMail1',JSON.stringify({stars,muted,active,postmarks})) } catch {}
 }
 function clearInput(){drag=null;queued=null;touch=null}
 function volume(ok){if(master)master.gain.value=ok ? .25 : 0}
@@ -728,7 +760,7 @@ function layout(){
   for(let i=0;i<3;i++){
     place(['undo','stamp','hint'][i],W/2+(i-1)*128,portrait?H-56:H-10-hit/2,118,hit,20+compact*.3);
   }
-  $('panel').style.fontSize=Math.min(w/20,h/(mode==='help'?18.8:17.25),24)+'px';
+  $('panel').style.fontSize=Math.min(w/20,h/(mode==='help'?19.8:18.2),24)+'px';
 }
 function all(v){return v[1]===(1<<l.m.length)-1}
 function remaining(){return cap-history.length}
@@ -790,6 +822,8 @@ function dialog(type,h,sub){
   $('sub').textContent=sub;
   $('resume').hidden=type!=='pause';
   $('grid').hidden=type!=='routes';
+  $('postmark').hidden=true;
+  if(type==='pause')markText(asked?'Hint used · Restart for solo':'Skip Hint for a postmark',asked);
   $('retry').hidden=!['pause','lost','won'].includes(type);
   $('next').hidden=!['won','lost'].includes(type);
   $('next').textContent=type==='lost'?'Undo last move':level===lastRoute?'All routes':'Next route';
@@ -800,6 +834,8 @@ function start(i,ad=false){
   P.setPaused(false);
   unlock();
   level=active=i;
+  asked=false;
+  attempt();
   save();
   l=levels[i];
   s=init(l);
@@ -815,14 +851,20 @@ function start(i,ad=false){
 }
 function total(){return stars.reduce((a,b)=>a+b,0)+' / '+levels.length*3+' stars'}
 function routes(){
-  dialog('routes','Mail routes',total()+'   •   Gold = delivered');
+  dialog('routes','Mail routes',total()+'   •   '+countMarks());
+  markText(earned()===levels.length?'Postmarks complete!':'Skip Hint for a postmark');
   $('grid').replaceChildren();
   levels.forEach((v,i)=>{
     const b=document.createElement('button');
     b.textContent=i+1;
     b.disabled=i>0&&!stars[i-1]&&!stars[i];
     b.className=stars[i]?'won':'';
-    b.title=stars[i]+' stars • '+v.par+' moves for 3';
+    if(postmarks[i]){
+      b.classList.add('solo');
+      b.insertAdjacentHTML('beforeend',medal);
+    }
+    b.title=stars[i]+' stars • '+v.par+' moves for 3'+(postmarks[i]?' • No Hint best '+postmarks[i]:'');
+    b.setAttribute('aria-label','Route '+(i+1)+(b.disabled?', locked':', '+b.title));
     b.onclick=()=>{if(!P.blocked && mode==='routes')start(i,true)};
     $('grid').append(b);
   });
@@ -831,12 +873,17 @@ function finish(){
   const n=history.length;
   if(done(l,s)){
     const rank=n<=l.par?3:n<=l.par+1?2:1;
+    const first=!postmarks[level];
+    if(!asked)postmarks[level]=first?n:Math.min(n,postmarks[level]);
     stars[level]=Math.max(stars[level],rank);
     active=level===lastRoute?0:level+1;
     save();beep(640,.35,1130);
     dialog('won',level===lastRoute?'All mail delivered!':'Delivered!',
       '★'.repeat(rank)+'☆'.repeat(3-rank)+'\n'+n+' moves   •   Best route '+l.par+'\n'+
       (level===lastRoute?total():'Route '+(level+1)+' of '+levels.length));
+    if(asked)markText('Hint used · Replay for solo',true);
+    else if(first&&earned()===levels.length)markText('All '+levels.length+' postmarks earned!');
+    else markText(first?'New postmark! '+earned()+' / '+levels.length:'No Hint best · '+postmarks[level]+' moves');
   } else if(n>=cap){
     beep(330,.3,103);
     dialog('lost','Out of moves','Try another path or go back one move.');
@@ -909,7 +956,7 @@ function on(id,f){
 on('play',()=>start(active,true));
 on('routes',routes);
 on('help',()=>dialog('help','How to play',
-  'Swipe, tap the ice or use arrow keys. Slide to a rock or the edge.\n\nCollect all mail, then reach the red mailbox. From route 3, use Stamp once to stop after one tile.\n\nHint shows the next move.'));
+  'Swipe, tap the ice or use arrow keys. Slide to a rock or the edge.\n\nCollect all mail, then reach the red mailbox. From route 3, use Stamp once to stop after one tile.\n\nSkip Hint to earn a postmark. Stamp and Undo are free.'));
 on('menu',menu);
 on('pause',pause);
 on('resume',resume);
@@ -922,9 +969,13 @@ on('stamp',()=>{
 on('hint',()=>{
   if(move)return;
   if(recovery||!plan?.length){hud();return}
+  // A blocked request that only repeats the automatic dead-end warning
+  // cannot supply a direction. Only count an actual move hint.
+  asked=true;
+  attempt();
   armed=plan[0]>=4;
   tip=plan[0]%4;
-  hud((armed?'Stamp ready! ':'')+'Slide '+names[tip].toLowerCase()+'   •   '+plan.length+' to deliver');
+  hud((armed?'Stamp ready! ':'Hint · ')+'Slide '+names[tip].toLowerCase()+'   •   '+plan.length+' to deliver');
   beep(670);
 });
 on('sound',()=>{muted=!muted;P.setMuted(muted);audioIcon();save();beep(550)});
@@ -1010,6 +1061,7 @@ function resized(){
   // Repaint the same frozen frame even when the simulation is paused.
   if(W&&H)render();
 }
+$('hint').insertAdjacentHTML('beforeend',medal);
 audioIcon();cast();layout();
 if(window.ResizeObserver)new ResizeObserver(resized).observe(game);
 else window.addEventListener('resize',resized);
